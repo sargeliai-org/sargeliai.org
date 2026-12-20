@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import { pageUrl, type Page } from '../lib/site';
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const image = page.data.cover ?? page.data.gallery[0]?.image;
+---
+
+<article class="page-card">
+  <div class="media">
+    {
+      image ? (
+        <Image src={image} alt="" widths={[400, 640]} sizes="(min-width: 62rem) 22rem, (min-width: 40rem) 50vw, 100vw" />
+      ) : (
+        <div class="placeholder" aria-hidden="true">
+          <span>{page.data.title.charAt(0)}</span>
+        </div>
+      )
+    }
+  </div>
+  <div class="body">
+    <h3><a href={pageUrl(page)}>{page.data.title}</a></h3>
+    {page.data.summary && <p>{page.data.summary}</p>}
+  </div>
+</article>
+
+<style>
+  .page-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .page-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .media {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 55%),
+      radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 50%),
+      var(--primary-soft);
+  }
+  .placeholder span {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--primary);
+    opacity: 0.55;
+  }
+  .body {
+    padding: 1.2rem 1.35rem 1.4rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .page-card:has(h3 a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+</style>

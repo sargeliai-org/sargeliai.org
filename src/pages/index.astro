@@ -1,0 +1,305 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import NewsCard from '../components/NewsCard.astro';
+import SupportBanner from '../components/SupportBanner.astro';
+import hero from '../assets/hero.webp';
+import settings from '../data/settings.json';
+import { getPages, getPosts, pageUrl } from '../lib/site';
+import type { CategoryId } from '../lib/taxonomy';
+
+const posts = await getPosts();
+const pages = await getPages();
+const page = (id: string) => pages.find((p) => p.id === id);
+const latestCover = (category: CategoryId) => posts.find((p) => p.data.category === category && p.data.cover)?.data.cover;
+
+const vdc = page('vaiku-dienos-centras');
+const nrc = page('neigaliuju-reabilitacijos-centras');
+const highlights = [
+  {
+    title: 'Vaikų dienos centras',
+    text: 'Saugi vieta vaikams po pamokų: užimtumas, edukacijos, stovyklos ir pagalba šeimoms.',
+    href: vdc ? pageUrl(vdc) : '/veikla/',
+    image: latestCover('vaiku-dienos-centras') ?? vdc?.data.gallery[0]?.image,
+  },
+  {
+    title: 'Neįgaliųjų reabilitacijos centras',
+    text: 'Socialinės reabilitacijos paslaugos asmenims su negalia čia pat, bendruomenėje.',
+    href: nrc ? pageUrl(nrc) : '/veikla/',
+    image: latestCover('neigaliuju-centras') ?? nrc?.data.gallery[0]?.image,
+  },
+  {
+    title: 'Sargelių kraštas',
+    text: 'Praviršulio pelkė, miškapievės ir retos rūšys. Lankytinos vietos ir turizmo sodyba.',
+    href: '/krastas/',
+    image: page('gamta')?.data.gallery[1]?.image,
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <Picture
+      src={hero}
+      alt="Praviršulio ežeras ir aplinkinė pelkė"
+      widths={[640, 1024, 1600, 2048]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      class="hero-img"
+    />
+    <div class="container hero-content">
+      <p class="eyebrow">Sargeliai · Raseinių rajonas</p>
+      <h1>{settings.name}</h1>
+      <p class="hero-lead">{settings.tagline}</p>
+      <div class="hero-actions">
+        <a class="button button-accent" href="/veikla/">Mūsų veikla</a>
+        <a class="button button-ghost" href="/naujienos/">Naujienos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="ka-veikiame">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Ką veikiame</p>
+        <h2 id="ka-veikiame">Bendruomenė, kuri rūpinasi</h2>
+      </div>
+    </div>
+    <div class="highlights">
+      {
+        highlights.map((h) => (
+          <article class="highlight">
+            <div class="highlight-media">
+              {h.image && <Image src={h.image} alt="" widths={[480, 720, 960]} sizes="(min-width: 62rem) 24rem, 100vw" />}
+            </div>
+            <div class="highlight-body">
+              <h3>
+                <a href={h.href}>{h.title}</a>
+              </h3>
+              <p>{h.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="news-band" aria-labelledby="naujausios">
+    <div class="container section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Naujienos</p>
+          <h2 id="naujausios">Kas vyksta Sargeliuose</h2>
+        </div>
+        <a class="link-arrow" href="/naujienos/">Visos naujienos</a>
+      </div>
+      <div class="news-grid">
+        {posts.slice(0, 4).map((post, i) => <NewsCard post={post} featured={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="container section mission" aria-labelledby="misija">
+    <div>
+      <p class="eyebrow">Misija</p>
+      <h2 id="misija" class="mission-quote">
+        Telkti Sargelių ir aplinkinių kaimų gyventojus bendruomenei, kultūrai ir savipagalbai, saugant vietos tradicijas ir
+        gerinant gyvenimo kokybę.
+      </h2>
+      <a class="link-arrow" href="/apie-mus/bendruomene/">Apie bendruomenę</a>
+    </div>
+    <dl class="stats">
+      <div><dt>200+</dt><dd>narių iš aplinkinių kaimų, miestelių ir miestų</dd></div>
+      <div><dt>2</dt><dd>akredituoti centrai: vaikų dienos ir neįgaliųjų reabilitacijos</dd></div>
+      <div><dt>Natura 2000</dt><dd>Praviršulio pelkė, saugoma teritorija čia pat</dd></div>
+    </dl>
+  </section>
+
+  <SupportBanner />
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: min(80vh, 46rem);
+    color: #fff;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero :global(.hero-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  /* Parallax: the photo moves at 60 % of the scroll speed while the hero
+     leaves the screen. Without support it simply stays put. */
+  @supports (animation-timeline: view()) {
+    .hero {
+      view-timeline: --hero;
+      view-timeline-inset: var(--header-h) 0;
+    }
+    .hero :global(.hero-img) {
+      animation: hero-parallax linear both;
+      animation-timeline: --hero;
+      animation-range: exit;
+    }
+  }
+  @keyframes hero-parallax {
+    to {
+      transform: translateY(40%);
+    }
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgb(12 22 16 / 0.65) 0%, rgb(12 22 16 / 0.2) 45%, transparent 75%),
+      linear-gradient(to right, rgb(12 22 16 / 0.3), transparent 60%);
+  }
+  .hero-content {
+    padding-block: 6rem clamp(3rem, 7vw, 5.5rem);
+  }
+  .hero .eyebrow,
+  .hero h1,
+  .hero-lead {
+    text-shadow: 0 1px 16px rgb(12 22 16 / 0.45);
+  }
+  .hero .eyebrow {
+    color: #f5d79c;
+  }
+  .hero h1 {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.6rem);
+    margin-bottom: 0.35em;
+  }
+  .hero-lead {
+    max-width: 38rem;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+  }
+  .highlight {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .highlight:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .highlight-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--primary-soft);
+  }
+  .highlight img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .highlight:hover img {
+    transform: scale(1.04);
+  }
+  .highlight-body {
+    padding: 1.3rem 1.5rem 1.6rem;
+  }
+  .highlight h3 {
+    font-size: 1.4rem;
+  }
+  .highlight h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .highlight h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .highlight h3 a:focus-visible {
+    outline: none;
+  }
+  .highlight:has(a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .highlight p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .news-band {
+    background: var(--surface-2);
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+
+  .mission {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (max-width: 52rem) {
+    .mission {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mission-quote {
+    font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .stats {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+  }
+  .stats div {
+    padding: 1.1rem 1.3rem;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .stats dt {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 650;
+    color: var(--primary);
+    line-height: 1.2;
+  }
+  .stats dd {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

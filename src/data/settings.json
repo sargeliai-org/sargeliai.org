@@ -1,0 +1,17 @@
+{
+  "name": "Sargelių bendruomenės centras",
+  "tagline": "Telkiame Sargelių ir aplinkinių kaimų gyventojus bendruomenei, kultūrai ir savipagalbai.",
+  "address": "Sargeliai 7, LT-60443 Raseinių r.",
+  "phone": "+370 699 45718",
+  "email": "info@sargeliai.org",
+  "companyCode": "172788069",
+  "mapUrl": "https://www.openstreetmap.org/search?query=Sargeliai%2C%20Raseini%C5%B3%20r.",
+  "support": {
+    "title": "Skirkite 1,2 % gyventojų pajamų mokesčio",
+    "text": "Jums tai nieko nekainuoja, o mums padeda išlaikyti vaikų dienos centrą, organizuoti stovyklas, renginius ir rūpintis Sargelių gamta."
+  },
+  "memberships": [
+    { "name": "Nacionalinis skurdo mažinimo organizacijų tinklas", "url": "https://www.smtinklas.lt/nariai/" },
+    { "name": "NVO vaikams konfederacija", "url": "http://www.nvovaikamskonfederacija.lt/nariai/" }
+  ]
+}

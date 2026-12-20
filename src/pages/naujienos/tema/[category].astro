@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import NewsListing from '../../../components/NewsListing.astro';
+import { getPosts } from '../../../lib/site';
+import { categories, categoryIds, type CategoryId } from '../../../lib/taxonomy';
+
+export function getStaticPaths() {
+  return categoryIds.map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as CategoryId;
+const posts = (await getPosts()).filter((p) => p.data.category === category);
+---
+
+<Base title={`${categories[category]} – naujienos`}>
+  <NewsListing posts={posts} active={category} />
+</Base>

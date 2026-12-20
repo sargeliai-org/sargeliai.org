@@ -1,0 +1,41 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import settings from '../data/settings.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = settings.tagline } = Astro.props;
+const fullTitle = title ? `${title} – ${settings.name}` : settings.name;
+---
+
+<!doctype html>
+<html lang="lt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#f8f6f0" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="lt_LT" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#turinys">Pereiti prie turinio</a>
+    <Header />
+    <main id="turinys">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

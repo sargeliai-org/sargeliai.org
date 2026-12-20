@@ -1,0 +1,206 @@
+---
+// Serves the section overviews (/veikla/) and every content page, both the ones
+// inside a section (/veikla/projektai/) and the top-level ones (/kontaktai/).
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import PageCard from '../components/PageCard.astro';
+import SupportBanner from '../components/SupportBanner.astro';
+import settings from '../data/settings.json';
+import { getNavigation, getPages, pageUrl, section as sectionById, type Page } from '../lib/site';
+
+export async function getStaticPaths() {
+  const { sections } = await getNavigation();
+  const pages = await getPages();
+  return [
+    ...sections.map((s) => ({ params: { path: s.id }, props: { kind: 'section' as const, id: s.id } })),
+    ...pages.map((page) => ({ params: { path: pageUrl(page).slice(1, -1) }, props: { kind: 'page' as const, page } })),
+  ];
+}
+
+type Props = { kind: 'section'; id: string } | { kind: 'page'; page: Page };
+
+const props = Astro.props;
+const { sections } = await getNavigation();
+const sectionInfo = sections.find((s) => s.id === (props.kind === 'section' ? props.id : props.page.data.section));
+const page = props.kind === 'page' ? props.page : undefined;
+const Content = page ? (await render(page)).Content : undefined;
+---
+
+{
+  props.kind === 'section' && sectionInfo ? (
+    <Base title={sectionInfo.title} description={sectionInfo.description}>
+      <div class="container page-head">
+        <ol class="breadcrumb">
+          <li>
+            <a href="/">Pradžia</a>
+          </li>
+        </ol>
+        <h1>{sectionInfo.title}</h1>
+        <p class="lead">{sectionInfo.description}</p>
+      </div>
+      <div class="container cards">
+        {sectionInfo.pages.map((p) => (
+          <PageCard page={p} />
+        ))}
+      </div>
+    </Base>
+  ) : (
+    page &&
+    Content && (
+      <Base title={page.data.title} description={page.data.summary}>
+        <div class="container page-head">
+          <ol class="breadcrumb">
+            <li>
+              <a href="/">Pradžia</a>
+            </li>
+            {page.data.section && (
+              <li>
+                <a href={`/${page.data.section}/`}>{sectionById(page.data.section).title}</a>
+              </li>
+            )}
+          </ol>
+          <h1>{page.data.title}</h1>
+          {page.data.summary && <p class="lead">{page.data.summary}</p>}
+        </div>
+
+        <div class="container layout">
+          <div>
+            {page.data.cover && (
+              <Image
+                class="cover"
+                src={page.data.cover}
+                alt={page.data.title}
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 62rem) 44rem, 100vw"
+                loading="eager"
+              />
+            )}
+            <div class="prose">
+              <Content />
+            </div>
+            <Gallery
+              items={page.data.gallery.map((g) => ({ src: g.image, caption: g.caption }))}
+              title={page.data.title}
+            />
+          </div>
+
+          <aside>
+            {page.id === 'kontaktai' && (
+              <div class="contact-card">
+                <h2>Susisiekite</h2>
+                <p>
+                  {settings.name}
+                  <br />
+                  {settings.address}
+                </p>
+                <p>
+                  <a href={`tel:${settings.phone.replaceAll(' ', '')}`}>{settings.phone}</a>
+                  <br />
+                  <a href={`mailto:${settings.email}`}>{settings.email}</a>
+                </p>
+                <a class="button" href={settings.mapUrl} rel="noopener">
+                  Atidaryti žemėlapį
+                </a>
+              </div>
+            )}
+            {sectionInfo && (
+              <nav class="siblings" aria-label={sectionInfo.title}>
+                <p class="siblings-title">{sectionInfo.title}</p>
+                <ul>
+                  {sectionInfo.pages.map((p) => (
+                    <li>
+                      <a href={pageUrl(p)} aria-current={p.id === page.id ? 'page' : undefined}>
+                        {p.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </aside>
+        </div>
+
+        {page.data.section === 'apie-mus' && (
+          <div class="after-content">
+            <SupportBanner />
+          </div>
+        )}
+      </Base>
+    )
+  )
+}
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 1.5rem;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 4rem;
+    align-items: start;
+  }
+  @media (max-width: 62rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+  }
+  .cover {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    margin-bottom: 2rem;
+  }
+  aside {
+    position: sticky;
+    top: calc(var(--header-h) + 1.5rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .siblings,
+  .contact-card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .siblings-title {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .siblings ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .siblings a {
+    display: block;
+    padding: 0.45rem 0.7rem;
+    margin-inline: -0.7rem;
+    border-radius: 0.5rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .siblings a:hover {
+    background: var(--surface-2);
+  }
+  .siblings a[aria-current='page'] {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .contact-card h2 {
+    font-size: 1.3rem;
+  }
+  .after-content {
+    margin-top: 4rem;
+  }
+</style>

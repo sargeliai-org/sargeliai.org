@@ -1,0 +1,22 @@
+{
+  "name": "sargeliai-org",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cms:copy": "node scripts/copy-cms.mjs",
+    "dev": "pnpm cms:copy && NODE_ENV=development astro dev --host 0.0.0.0",
+    "build": "pnpm cms:copy && astro check && astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@sveltia/cms": "^0.261.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "astro": "^7.4.7"
+  }
+}

@@ -1,0 +1,291 @@
+---
+import { Image } from 'astro:assets';
+import mark from '../assets/ophrys-mark.webp';
+import { getNavigation, pageUrl } from '../lib/site';
+
+const { sections, topLevel } = await getNavigation();
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+const contacts = topLevel.find((p) => p.id === 'kontaktai');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Sargelių bendruomenės centras – pradžia">
+      <Image src={mark} alt="" width={88} height={88} class="brand-mark" loading="eager" />
+      <span class="brand-text">
+        <span class="brand-name">Sargelių</span>
+        <span class="brand-sub">bendruomenės centras</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      Meniu
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Pagrindinis meniu">
+      <ul class="nav-list">
+        <li><a href="/naujienos/" aria-current={current('/naujienos/')}>Naujienos</a></li>
+        {
+          sections.map((s) => (
+            <li class="has-sub">
+              <a href={`/${s.id}/`} aria-current={current(`/${s.id}/`)}>
+                {s.title}
+              </a>
+              {s.pages.length > 0 && (
+                <ul class="sub">
+                  {s.pages.map((p) => (
+                    <li>
+                      <a href={pageUrl(p)} aria-current={current(pageUrl(p))}>
+                        {p.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+        {
+          contacts && (
+            <li>
+              <a href={pageUrl(contacts)} aria-current={current(pageUrl(contacts))}>
+                {contacts.data.title}
+              </a>
+            </li>
+          )
+        }
+      </ul>
+      <a class="button button-accent nav-cta" href="/paremkite/">Paremkite</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+  /* The blur lives on a pseudo-element: backdrop-filter on the header itself
+     would make it the containing block of the fixed mobile menu. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--border);
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .brand-name {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 650;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .nav-list {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-list a {
+    display: block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    color: var(--text);
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .nav-list a:hover {
+    background: var(--surface-2);
+  }
+  .nav-list a[aria-current] {
+    color: var(--primary);
+  }
+  .nav-list > li > a[aria-current] {
+    background: var(--primary-soft);
+  }
+
+  /* Desktop dropdowns: shown on hover and while focus is inside. */
+  .has-sub {
+    position: relative;
+  }
+  .sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 16rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.15s,
+      transform 0.15s,
+      visibility 0.15s;
+  }
+  .has-sub:hover .sub,
+  .has-sub:focus-within .sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .sub a {
+    border-radius: calc(var(--radius) - 0.35rem);
+    font-weight: 500;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  @media (max-width: 62rem) {
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-toggle-bars,
+    .nav-toggle-bars::before,
+    .nav-toggle-bars::after {
+      display: block;
+      width: 1.1rem;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.2s;
+    }
+    .nav-toggle-bars {
+      position: relative;
+    }
+    .nav-toggle-bars::before,
+    .nav-toggle-bars::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .nav-toggle-bars::before {
+      top: -6px;
+    }
+    .nav-toggle-bars::after {
+      top: 6px;
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-bars {
+      background: transparent;
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-bars::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded='true'] .nav-toggle-bars::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .site-nav {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+      padding: 1.5rem var(--gutter) 3rem;
+      background: var(--bg);
+      overflow-y: auto;
+    }
+    .site-nav.open {
+      display: flex;
+    }
+    .nav-list {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .nav-list > li > a {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .sub {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border: 0;
+      background: none;
+      padding: 0 0 0.5rem 0.8rem;
+      min-width: 0;
+    }
+    .nav-cta {
+      align-self: flex-start;
+    }
+  }
+
+  :global(body.nav-open) {
+    overflow: hidden;
+  }
+</style>

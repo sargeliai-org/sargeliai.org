@@ -1,0 +1,79 @@
+---
+import settings from '../data/settings.json';
+---
+
+<section class="container support" aria-labelledby="support-title">
+  <div>
+    <p class="eyebrow">Paremkite mus</p>
+    <h2 id="support-title">{settings.support.title}</h2>
+    <p>{settings.support.text}</p>
+  </div>
+  <dl>
+    <div>
+      <dt>Paramos gavėjas</dt>
+      <dd>{settings.name}</dd>
+    </div>
+    <div>
+      <dt>Kodas</dt>
+      <dd class="code">{settings.companyCode}</dd>
+    </div>
+    <a class="button" href="/paremkite/">Kaip tai padaryti</a>
+  </dl>
+</section>
+
+<style>
+  .support {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem 3rem;
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 55%),
+      var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  }
+  @media (max-width: 48rem) {
+    .support {
+      grid-template-columns: 1fr;
+    }
+  }
+  .eyebrow {
+    color: color-mix(in srgb, var(--accent) 55%, var(--text));
+  }
+  h2 {
+    margin-bottom: 0.4em;
+  }
+  p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+  dl {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  dt {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .code {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+  }
+  .button {
+    justify-self: start;
+  }
+</style>

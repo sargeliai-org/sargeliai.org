@@ -1,0 +1,127 @@
+---
+import settings from '../data/settings.json';
+import { getNavigation, pageUrl } from '../lib/site';
+
+const { sections } = await getNavigation();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-name">{settings.name}</p>
+      <p>{settings.tagline}</p>
+      <address>
+        {settings.address}<br />
+        <a href={`tel:${settings.phone.replaceAll(' ', '')}`}>{settings.phone}</a><br />
+        <a href={`mailto:${settings.email}`}>{settings.email}</a>
+      </address>
+    </div>
+    {
+      sections.map((s) => (
+        <nav aria-label={s.title}>
+          <p class="footer-heading">
+            <a href={`/${s.id}/`}>{s.title}</a>
+          </p>
+          <ul>
+            {s.pages.map((p) => (
+              <li>
+                <a href={pageUrl(p)}>{p.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {settings.name} · Paramos gavėjo kodas {settings.companyCode}</p>
+    <p>
+      Esame narys:{' '}
+      {
+        settings.memberships.map((m, i) => (
+          <>
+            {i > 0 && ' · '}
+            <a href={m.url} rel="noopener">
+              {m.name}
+            </a>
+          </>
+        ))
+      }
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-block: 3.5rem 2rem;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  @media (max-width: 52rem) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-about {
+      grid-column: 1 / -1;
+    }
+  }
+  .footer-name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 650;
+    margin-bottom: 0.4rem;
+  }
+  .footer-about p:not(.footer-name) {
+    color: var(--muted);
+    max-width: 26rem;
+  }
+  address {
+    font-style: normal;
+    line-height: 1.8;
+  }
+  .footer-heading {
+    font-weight: 650;
+    margin-bottom: 0.6rem;
+  }
+  .footer-heading a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin-bottom: 0.45rem;
+  }
+  nav a:not(.footer-heading a) {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .footer-bottom p {
+    margin: 0 0 0.3rem;
+  }
+  .footer-bottom a {
+    color: inherit;
+  }
+</style>

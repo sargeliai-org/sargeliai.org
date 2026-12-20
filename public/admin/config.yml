@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=../../node_modules/@sveltia/cms/schema/sveltia-cms.json
+#
+# Sveltia CMS configuration. Field names must match src/content.config.ts,
+# select values must match src/lib/taxonomy.ts.
+
+backend:
+  name: github
+  repo: sargeliai/sargeliai # TODO: set once the GitHub repository exists
+  branch: main
+
+app_title: Sargeliai – turinio valdymas
+site_url: http://localhost:4321
+display_url: https://sargeliai.org
+
+# Lithuanian titles become ASCII slugs: "Vaikų stovykla" -> "vaiku-stovykla"
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+
+# Site-wide fallback for uploads outside a post or page (e.g. settings).
+# Posts and pages store their photos next to the Markdown file instead.
+media_folder: public/uploads
+public_folder: /uploads
+
+# Every uploaded photo is resized and converted in the browser before it is
+# saved, so phone photos do not bloat the repository. Re-encoding also drops
+# EXIF metadata (camera, GPS position).
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      max_file_size: 26214400
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2048
+          height: 2048
+
+collections:
+  - name: naujienos
+    label: Naujienos
+    label_singular: Naujiena
+    description: Renginiai, stovyklos, projektai ir kitos naujienos.
+    icon: newspaper
+    folder: src/content/naujienos
+    path: "{{slug}}/index"
+    slug: "{{year}}-{{month}}-{{day}}-{{title}}"
+    slug_length: 70
+    # photos are stored next to the post
+    media_folder: ""
+    public_folder: ""
+    create: true
+    preview_path: naujienos/{{dirname}}/
+    summary: "{{date | date('YYYY-MM-DD')}} · {{title}}"
+    thumbnail: cover
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    view_filters:
+      filters:
+        - { name: vdc, label: Vaikų dienos centras, field: category, pattern: vaiku-dienos-centras }
+        - { name: nrc, label: Neįgaliųjų centras, field: category, pattern: neigaliuju-centras }
+        - { name: projektai, label: Projektai, field: category, pattern: projektai }
+        - { name: bendruomene, label: Bendruomenė, field: category, pattern: bendruomene }
+        - { name: juodrasciai, label: Juodraščiai, field: draft, pattern: true }
+    fields:
+      - name: title
+        label: Pavadinimas
+        widget: string
+      - name: date
+        label: Data
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: category
+        label: Tema
+        widget: select
+        default: bendruomene
+        options:
+          - { label: Vaikų dienos centras, value: vaiku-dienos-centras }
+          - { label: Neįgaliųjų centras, value: neigaliuju-centras }
+          - { label: Projektai, value: projektai }
+          - { label: Bendruomenė, value: bendruomene }
+      - name: summary
+        label: Santrauka
+        widget: text
+        required: false
+        hint: 1–2 sakiniai naujienų sąrašui ir paieškos sistemoms.
+      - name: cover
+        label: Pagrindinė nuotrauka
+        widget: image
+        required: false
+      - name: gallery
+        label: Galerija
+        widget: image
+        multiple: true
+        required: false
+        hint: Galite įkelti kelias nuotraukas iš karto. Jos bus sumažintos automatiškai.
+      - name: draft
+        label: Juodraštis
+        widget: boolean
+        default: false
+        required: false
+        hint: Juodraštis nerodomas viešoje svetainėje.
+      - name: body
+        label: Tekstas
+        widget: markdown
+
+  - name: puslapiai
+    label: Puslapiai
+    label_singular: Puslapis
+    description: Nuolatiniai puslapiai, sugrupuoti pagal meniu skiltis.
+    icon: description
+    folder: src/content/puslapiai
+    path: "{{slug}}/index"
+    slug: "{{title}}"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    summary: "{{title}}"
+    sortable_fields:
+      fields: [section, order, title]
+      default:
+        field: order
+        direction: ascending
+    view_groups:
+      groups:
+        - { name: skiltis, label: Skiltis, field: section }
+    fields:
+      - name: title
+        label: Pavadinimas
+        widget: string
+      - name: section
+        label: Meniu skiltis
+        widget: select
+        required: false
+        hint: Palikite tuščią, jei puslapis rodomas viršutiniame meniu (pvz., Kontaktai).
+        options:
+          - { label: Veikla, value: veikla }
+          - { label: Kraštas, value: krastas }
+          - { label: Apie mus, value: apie-mus }
+      - name: order
+        label: Eilė meniu
+        widget: number
+        value_type: int
+        default: 10
+      - name: summary
+        label: Trumpas aprašymas
+        widget: text
+        required: false
+        hint: Rodomas kortelėje skilties puslapyje.
+      - name: cover
+        label: Pagrindinė nuotrauka
+        widget: image
+        required: false
+      - name: gallery
+        label: Galerija
+        widget: list
+        required: false
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Nuotrauka, widget: image }
+          - { name: caption, label: Aprašas, widget: string, required: false }
+      - name: body
+        label: Tekstas
+        widget: markdown
+
+singletons:
+  - name: nustatymai
+    label: Svetainės nustatymai
+    icon: settings
+    file: src/data/settings.json
+    fields:
+      - { name: name, label: Organizacijos pavadinimas, widget: string }
+      - { name: tagline, label: Šūkis, widget: text }
+      - { name: address, label: Adresas, widget: string }
+      - { name: phone, label: Telefonas, widget: string }
+      - { name: email, label: El. paštas, widget: string }
+      - { name: companyCode, label: Juridinio asmens kodas, widget: string }
+      - { name: mapUrl, label: Nuoroda į žemėlapį, widget: string }
+      - name: support
+        label: Paramos blokas (1,2 %)
+        widget: object
+        fields:
+          - { name: title, label: Antraštė, widget: string }
+          - { name: text, label: Tekstas, widget: text }
+      - name: memberships
+        label: Narystės organizacijose
+        widget: list
+        fields:
+          - { name: name, label: Organizacija, widget: string }
+          - { name: url, label: Nuoroda, widget: string }

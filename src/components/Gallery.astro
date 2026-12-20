@@ -1,0 +1,225 @@
+---
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  items: { src: ImageMetadata; caption?: string }[];
+  /** Used for alt texts of photos without a caption. */
+  title: string;
+  heading?: string;
+}
+
+const { items, title, heading = 'Nuotraukos' } = Astro.props;
+const photos = await Promise.all(
+  items.map(async ({ src, caption }, i) => ({
+    src,
+    caption,
+    alt: caption || `${title} – nuotrauka ${i + 1}`,
+    full: await getImage({ src, width: Math.min(src.width, 1800) }),
+  })),
+);
+---
+
+{
+  photos.length > 0 && (
+    <section class="gallery-root" data-gallery aria-label={heading}>
+      <h2 class="gallery-heading">
+        {heading} <span>({photos.length})</span>
+      </h2>
+      <ul class="gallery">
+        {photos.map((photo) => (
+          <li>
+            <a href={photo.full.src} data-caption={photo.caption ?? ''}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                widths={[300, 480, 720]}
+                sizes="(min-width: 62rem) 17rem, (min-width: 40rem) 33vw, 50vw"
+              />
+            </a>
+            {photo.caption && <span class="caption">{photo.caption}</span>}
+          </li>
+        ))}
+      </ul>
+      <dialog class="lightbox" aria-label="Nuotraukų peržiūra">
+        <figure>
+          <img alt="" />
+          <figcaption />
+        </figure>
+        <p class="counter" aria-live="polite" />
+        <button class="close" type="button" aria-label="Uždaryti">✕</button>
+        <button class="prev" type="button" aria-label="Ankstesnė nuotrauka">‹</button>
+        <button class="next" type="button" aria-label="Kita nuotrauka">›</button>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  // Progressive enhancement: without JS every thumbnail links to the full photo.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const links = [...root.querySelectorAll<HTMLAnchorElement>('.gallery a')];
+    const dialog = root.querySelector('dialog')!;
+    const img = dialog.querySelector('img')!;
+    const caption = dialog.querySelector('figcaption')!;
+    const counter = dialog.querySelector('.counter')!;
+    let index = 0;
+
+    const show = (i: number) => {
+      index = (i + links.length) % links.length;
+      const link = links[index];
+      img.src = link.href;
+      img.alt = link.querySelector('img')?.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      counter.textContent = `${index + 1} / ${links.length}`;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        show(i);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('.prev')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('.next')!.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => event.target === dialog && dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(index - 1);
+      if (event.key === 'ArrowRight') show(index + 1);
+    });
+
+    let startX = 0;
+    dialog.addEventListener('pointerdown', (event) => (startX = event.clientX));
+    dialog.addEventListener('pointerup', (event) => {
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .gallery-root {
+    margin-top: 3rem;
+  }
+  .gallery-heading {
+    font-size: 1.5rem;
+  }
+  .gallery-heading span {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery a {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+  }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+  }
+  .gallery a:hover img {
+    transform: scale(1.05);
+  }
+  .caption {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(10 14 12 / 0.94);
+    color: #fff;
+  }
+  .lightbox::backdrop {
+    background: transparent;
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: 3.5rem 1rem 2.5rem;
+  }
+  figure img {
+    max-width: min(92vw, 1800px);
+    max-height: calc(100dvh - 9rem);
+    object-fit: contain;
+    border-radius: 6px;
+    user-select: none;
+  }
+  figcaption {
+    max-width: 50rem;
+    text-align: center;
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+  .counter {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.25rem;
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+  .lightbox button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox button:hover {
+    background: rgb(255 255 255 / 0.25);
+  }
+  .close {
+    top: 0.75rem;
+    right: 0.75rem;
+    font-size: 1.2rem !important;
+  }
+  .prev,
+  .next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .prev {
+    left: 0.75rem;
+  }
+  .next {
+    right: 0.75rem;
+  }
+</style>

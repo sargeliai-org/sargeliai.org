@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import { categories } from '../lib/taxonomy';
+import { formatDate, postUrl, type Post } from '../lib/site';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { title, date, category, summary, cover } = post.data;
+---
+
+<article class:list={['news-card', { featured }]}>
+  <div class="media">
+    {
+      cover ? (
+        <Image
+          src={cover}
+          alt=""
+          widths={[400, 640, 960]}
+          sizes={featured ? '(min-width: 62rem) 40rem, 100vw' : '(min-width: 62rem) 22rem, (min-width: 40rem) 50vw, 100vw'}
+        />
+      ) : (
+        <div class="placeholder" aria-hidden="true" />
+      )
+    }
+  </div>
+  <div class="body">
+    <p class="meta">
+      <span class="chip">{categories[category]}</span>
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+    </p>
+    <h3><a href={postUrl(post)}>{title}</a></h3>
+    {summary && <p class="summary">{summary}</p>}
+  </div>
+</article>
+
+<style>
+  .news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+  .news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .media {
+    aspect-ratio: 3 / 2;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .media img,
+  .placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .news-card:hover .media img {
+    transform: scale(1.03);
+  }
+  .placeholder {
+    background:
+      radial-gradient(circle at 30% 30%, var(--primary-soft), transparent 60%),
+      var(--surface-2);
+  }
+  .body {
+    padding: 1.15rem 1.3rem 1.4rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0.7rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  h3 {
+    font-size: 1.22rem;
+    margin-bottom: 0.45rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* The whole card is clickable, the link stays the only focus target. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .news-card:has(h3 a:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .summary {
+    color: var(--muted);
+    font-size: 0.97rem;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (min-width: 62rem) {
+    .featured {
+      flex-direction: row;
+      grid-column: 1 / -1;
+    }
+    .featured .media {
+      flex: 1.25;
+      aspect-ratio: 4 / 3;
+    }
+    .featured .body {
+      flex: 1;
+      align-self: center;
+      padding: 2.5rem;
+    }
+    .featured h3 {
+      font-size: 1.9rem;
+    }
+    .featured .summary {
+      -webkit-line-clamp: 5;
+      font-size: 1.05rem;
+    }
+  }
+</style>

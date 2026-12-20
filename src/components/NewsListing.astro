@@ -1,0 +1,81 @@
+---
+import NewsCard from './NewsCard.astro';
+import { categories, categoryIds, type CategoryId } from '../lib/taxonomy';
+import type { Post } from '../lib/site';
+
+interface Props {
+  posts: Post[];
+  active?: CategoryId;
+}
+
+const { posts, active } = Astro.props;
+---
+
+<div class="container page-head">
+  <ol class="breadcrumb">
+    <li><a href="/">Pradžia</a></li>
+    {active && <li><a href="/naujienos/">Naujienos</a></li>}
+  </ol>
+  <h1>{active ? categories[active] : 'Naujienos'}</h1>
+  <p class="lead">Renginiai, stovyklos, projektai ir kasdienybė Sargelių bendruomenės centre.</p>
+  <nav class="filters" aria-label="Temos">
+    <a class="filter" href="/naujienos/" aria-current={active ? undefined : 'page'}>Visos</a>
+    {
+      categoryIds.map((id) => (
+        <a class="filter" href={`/naujienos/tema/${id}/`} aria-current={id === active ? 'page' : undefined}>
+          {categories[id]}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<div class="container">
+  {
+    posts.length > 0 ? (
+      <div class="news-grid">
+        {posts.map((post, i) => (
+          <NewsCard post={post} featured={i === 0} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">Šioje temoje naujienų dar nėra.</p>
+    )
+  }
+</div>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .filter {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.93rem;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .filter:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .filter[aria-current='page'] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+  }
+  .empty {
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import { formatDate, getPosts, postUrl, type Post } from '../../lib/site';
+import { categories } from '../../lib/taxonomy';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { title, date, category, summary, cover, gallery, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={summary}>
+  <article>
+    <header class="container narrow page-head">
+      <ol class="breadcrumb">
+        <li><a href="/">Pradžia</a></li>
+        <li><a href="/naujienos/">Naujienos</a></li>
+        <li><a href={`/naujienos/tema/${category}/`}>{categories[category]}</a></li>
+      </ol>
+      {draft && <p class="draft">Juodraštis – matomas tik kūrimo režime</p>}
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        <a class="chip" href={`/naujienos/tema/${category}/`}>{categories[category]}</a>
+      </p>
+    </header>
+
+    {
+      cover && (
+        <div class="container cover">
+          <Image src={cover} alt={title} widths={[640, 960, 1280, 1600]} sizes="(min-width: 66rem) 64rem, 100vw" loading="eager" />
+        </div>
+      )
+    }
+
+    <div class="container narrow">
+      <div class="prose">
+        <Content />
+      </div>
+      <Gallery items={gallery.map((src) => ({ src }))} title={title} />
+    </div>
+  </article>
+
+  <nav class="container narrow post-nav" aria-label="Kitos naujienos">
+    {
+      older && (
+        <a class="older" href={postUrl(older)}>
+          <span>Ankstesnė</span>
+          {older.data.title}
+        </a>
+      )
+    }
+    {
+      newer && (
+        <a class="newer" href={postUrl(newer)}>
+          <span>Naujesnė</span>
+          {newer.data.title}
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 52rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+  }
+  .draft {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .cover {
+    max-width: 64rem;
+    margin-bottom: 2.5rem;
+  }
+  .cover img {
+    width: 100%;
+    max-height: 36rem;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 4rem;
+  }
+  .post-nav a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .post-nav a:hover {
+    border-color: var(--primary);
+  }
+  .post-nav span {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .newer {
+    grid-column: 2;
+    text-align: right;
+  }
+  @media (max-width: 40rem) {
+    .post-nav {
+      grid-template-columns: 1fr;
+    }
+    .newer {
+      grid-column: auto;
+    }
+  }
+</style>

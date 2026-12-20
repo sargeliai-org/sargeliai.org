@@ -1,0 +1,11 @@
+# Supply-chain hardening: refuse package versions younger than three days
+# (most malicious releases are caught and pulled within hours), and allow
+# install scripts only for the packages listed below.
+minimumReleaseAge: 4320
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+overrides:
+  # @astrojs/check -> @napi-rs/wasm-runtime@1.2.4 resolves a 2.0 beta that is
+  # incompatible with @emnapi/core 1.x and crashes `astro check`.
+  '@emnapi/runtime': 1.11.3

@@ -1,0 +1,25 @@
+---
+title: "Gamta"
+section: "krastas"
+order: 1
+summary: "Pelkės, miškapievės ir raistai aplink Sargelius."
+gallery:
+  - image: "./pravirsulis.webp"
+    caption: "Praviršulio ežeras"
+  - image: "./duburiai.webp"
+    caption: "Duburiai aukštapelkėje"
+  - image: "./zemapelke.webp"
+    caption: "Žemapelkė"
+  - image: "./pelkinis-miskas.webp"
+    caption: "Pelkinis miškas"
+  - image: "./tautusiai-gerves.webp"
+    caption: "Miškapievės"
+  - image: "./miskapieves.webp"
+    caption: "vasarą gausiai žydi"
+  - image: "./raistas.webp"
+    caption: "Raistas"
+  - image: "./juodalksnynas.webp"
+    caption: "Juodalksnio raistas"
+  - image: "./salka.webp"
+    caption: "Kertinė miško buveinė - senas eglynas pelkės saloje"
+---

@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import NewsListing from '../../components/NewsListing.astro';
+import { getPosts } from '../../lib/site';
+
+const posts = await getPosts();
+---
+
+<Base title="Naujienos">
+  <NewsListing posts={posts} />
+</Base>

@@ -5,11 +5,11 @@
 
 backend:
   name: github
-  repo: sargeliai/sargeliai # TODO: set once the GitHub repository exists
+  repo: sargeliai-org/sargeliai.org
   branch: main
 
 app_title: Sargeliai – turinio valdymas
-site_url: http://localhost:4321
+site_url: https://naujas.sargeliai.org
 display_url: https://sargeliai.org
 
 # Lithuanian titles become ASCII slugs: "Vaikų stovykla" -> "vaiku-stovykla"
@@ -19,6 +19,14 @@ slug:
 
 output:
   omit_empty_optional_fields: true
+
+# Text fields: the built-in image component is replaced by `nuotrauka`
+# (public/admin/editor-components.js), which only asks for the photo. Without
+# the built-in one, images pasted into the text are dropped (no more alt text
+# copied from other sites or hotlinked images); photos go in via Insert.
+field_defaults:
+  richtext:
+    editor_components: [code-block, nuotrauka]
 
 # Site-wide fallback for uploads outside a post or page (e.g. settings).
 # Posts and pages store their photos next to the Markdown file instead.
@@ -37,8 +45,8 @@ media_libraries:
         raster_image:
           format: webp
           quality: 82
-          width: 2048
-          height: 2048
+          width: 1600
+          height: 1600
 
 collections:
   - name: naujienos
@@ -88,11 +96,6 @@ collections:
           - { label: Neįgaliųjų centras, value: neigaliuju-centras }
           - { label: Projektai, value: projektai }
           - { label: Bendruomenė, value: bendruomene }
-      - name: summary
-        label: Santrauka
-        widget: text
-        required: false
-        hint: 1–2 sakiniai naujienų sąrašui ir paieškos sistemoms.
       - name: cover
         label: Pagrindinė nuotrauka
         widget: image
@@ -133,6 +136,7 @@ collections:
     view_groups:
       groups:
         - { name: skiltis, label: Skiltis, field: section }
+        - { name: tevinis, label: Tėvinis puslapis, field: parent }
     fields:
       - name: title
         label: Pavadinimas
@@ -146,6 +150,18 @@ collections:
           - { label: Veikla, value: veikla }
           - { label: Kraštas, value: krastas }
           - { label: Apie mus, value: apie-mus }
+      # Subpages (e.g. Gamta -> Paukščiai) are listed on their parent page, not in the menu.
+      - name: parent
+        label: Tėvinis puslapis
+        widget: relation
+        collection: puslapiai
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        filters:
+          - { field: section, values: ["{{fields.section}}"] }
+        required: false
+        hint: Pasirinkite, jei šis puslapis yra kito puslapio dalis. Jis bus rodomas to puslapio apačioje, o ne meniu. Pirma pasirinkite tą pačią meniu skiltį.
       - name: order
         label: Eilė meniu
         widget: number

@@ -1,6 +1,7 @@
 ---
-// Serves the section overviews (/veikla/) and every content page, both the ones
-// inside a section (/veikla/projektai/) and the top-level ones (/kontaktai/).
+// Serves the section overviews (/veikla/) and every content page: the ones inside a
+// section (/veikla/projektai/), their subpages (/veikla/projektai/heifer/) and the
+// top-level ones (/kontaktai/).
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -13,6 +14,12 @@ import { getNavigation, getPages, pageUrl, section as sectionById, type Page } f
 export async function getStaticPaths() {
   const { sections } = await getNavigation();
   const pages = await getPages();
+  for (const page of pages.filter((p) => p.data.parent)) {
+    const parent = pages.find((p) => p.id === page.data.parent);
+    if (!parent || parent.data.parent || parent.data.section !== page.data.section) {
+      throw new Error(`Page "${page.id}": its parent must be a page without a parent, in the same section`);
+    }
+  }
   return [
     ...sections.map((s) => ({ params: { path: s.id }, props: { kind: 'section' as const, id: s.id } })),
     ...pages.map((page) => ({ params: { path: pageUrl(page).slice(1, -1) }, props: { kind: 'page' as const, page } })),
@@ -26,17 +33,16 @@ const { sections } = await getNavigation();
 const sectionInfo = sections.find((s) => s.id === (props.kind === 'section' ? props.id : props.page.data.section));
 const page = props.kind === 'page' ? props.page : undefined;
 const Content = page ? (await render(page)).Content : undefined;
+const pages = await getPages();
+const subpagesOf = (id: string) => pages.filter((p) => p.data.parent === id);
+const parent = pages.find((p) => p.id === page?.data.parent);
+const subpages = page ? subpagesOf(page.id) : [];
 ---
 
 {
   props.kind === 'section' && sectionInfo ? (
     <Base title={sectionInfo.title} description={sectionInfo.description}>
       <div class="container page-head">
-        <ol class="breadcrumb">
-          <li>
-            <a href="/">Pradžia</a>
-          </li>
-        </ol>
         <h1>{sectionInfo.title}</h1>
         <p class="lead">{sectionInfo.description}</p>
       </div>
@@ -51,32 +57,38 @@ const Content = page ? (await render(page)).Content : undefined;
     Content && (
       <Base title={page.data.title} description={page.data.summary}>
         <div class="container page-head">
-          <ol class="breadcrumb">
-            <li>
-              <a href="/">Pradžia</a>
-            </li>
-            {page.data.section && (
+          {page.data.section && (
+            <ol class="breadcrumb">
               <li>
                 <a href={`/${page.data.section}/`}>{sectionById(page.data.section).title}</a>
               </li>
-            )}
-          </ol>
+              {parent && (
+                <li>
+                  <a href={pageUrl(parent)}>{parent.data.title}</a>
+                </li>
+              )}
+            </ol>
+          )}
           <h1>{page.data.title}</h1>
           {page.data.summary && <p class="lead">{page.data.summary}</p>}
         </div>
 
         <div class="container layout">
           <div>
-            {page.data.cover && (
-              <Image
-                class="cover"
-                src={page.data.cover}
-                alt={page.data.title}
-                widths={[640, 960, 1280]}
-                sizes="(min-width: 62rem) 44rem, 100vw"
-                loading="eager"
-              />
-            )}
+            {page.data.cover &&
+              (page.data.cover.width < 1024 ? (
+                // a small photo (old uploads are often 300 px wide) is shown at its own size
+                <Image class="cover small" src={page.data.cover} alt={page.data.title} width={page.data.cover.width} />
+              ) : (
+                <Image
+                  class="cover"
+                  src={page.data.cover}
+                  alt={page.data.title}
+                  widths={[640, 960, 1280, 1600]}
+                  sizes="(min-width: 62rem) 44rem, 100vw"
+                  loading="eager"
+                />
+              ))}
             <div class="prose">
               <Content />
             </div>
@@ -84,6 +96,16 @@ const Content = page ? (await render(page)).Content : undefined;
               items={page.data.gallery.map((g) => ({ src: g.image, caption: g.caption }))}
               title={page.data.title}
             />
+            {subpages.length > 0 && (
+              <section class="subpages" aria-labelledby="subpages-title">
+                <h2 id="subpages-title">Susiję puslapiai</h2>
+                <div class="cards">
+                  {subpages.map((p) => (
+                    <PageCard page={p} />
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           <aside>
@@ -114,6 +136,17 @@ const Content = page ? (await render(page)).Content : undefined;
                       <a href={pageUrl(p)} aria-current={p.id === page.id ? 'page' : undefined}>
                         {p.data.title}
                       </a>
+                      {p.id === parent?.id && (
+                        <ul>
+                          {subpagesOf(p.id).map((s) => (
+                            <li>
+                              <a href={pageUrl(s)} aria-current={s.id === page.id ? 'page' : undefined}>
+                                {s.data.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -155,6 +188,10 @@ const Content = page ? (await render(page)).Content : undefined;
     border-radius: var(--radius-lg);
     margin-bottom: 2rem;
   }
+  .cover.small {
+    width: auto;
+    max-width: 100%;
+  }
   aside {
     position: sticky;
     top: calc(var(--header-h) + 1.5rem);
@@ -192,10 +229,23 @@ const Content = page ? (await render(page)).Content : undefined;
   .siblings a:hover {
     background: var(--surface-2);
   }
+  .siblings ul ul {
+    margin: 0.15rem 0 0.35rem 0.35rem;
+    padding-left: 0.6rem;
+    border-left: 2px solid var(--border);
+    font-size: 0.93rem;
+  }
   .siblings a[aria-current='page'] {
     background: var(--primary-soft);
     color: var(--primary);
     font-weight: 600;
+  }
+  .subpages {
+    margin-top: 3rem;
+  }
+  .subpages h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
   }
   .contact-card h2 {
     font-size: 1.3rem;

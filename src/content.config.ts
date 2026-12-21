@@ -29,6 +29,8 @@ const puslapiai = defineCollection({
       title: z.string(),
       // no section = linked from the top level (Kontaktai, Paremkite)
       section: z.enum(sectionIds).optional(),
+      // id of the page this one belongs to (same section): listed there, not in the menu
+      parent: z.string().optional(),
       order: z.number().default(100),
       summary: z.string().optional(),
       cover: image().optional(),

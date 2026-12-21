@@ -2,6 +2,7 @@
   "name": "sargeliai-org",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "cms:copy": "node scripts/copy-cms.mjs",
     "dev": "pnpm cms:copy && NODE_ENV=development astro dev --host 0.0.0.0",
@@ -12,6 +13,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@sveltia/cms": "^0.261.0",
+    "@types/node": "^24.19.5",
     "typescript": "^6.0.3"
   },
   "dependencies": {

@@ -22,6 +22,8 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { title, date, category, summary, cover, gallery, draft } = post.data;
+// A cover smaller than the space it gets (many old uploads are 300 px wide) is shown at its own size.
+const smallCover = cover !== undefined && cover.width < 1024;
 const { Content } = await render(post);
 ---
 
@@ -29,7 +31,6 @@ const { Content } = await render(post);
   <article>
     <header class="container narrow page-head">
       <ol class="breadcrumb">
-        <li><a href="/">Pradžia</a></li>
         <li><a href="/naujienos/">Naujienos</a></li>
         <li><a href={`/naujienos/tema/${category}/`}>{categories[category]}</a></li>
       </ol>
@@ -43,8 +44,18 @@ const { Content } = await render(post);
 
     {
       cover && (
-        <div class="container cover">
-          <Image src={cover} alt={title} widths={[640, 960, 1280, 1600]} sizes="(min-width: 66rem) 64rem, 100vw" loading="eager" />
+        <div class:list={['container', 'cover', { small: smallCover }]}>
+          {smallCover ? (
+            <Image src={cover} alt={title} width={cover.width} loading="eager" />
+          ) : (
+            <Image
+              src={cover}
+              alt={title}
+              widths={[640, 960, 1280, 1600]}
+              sizes="(min-width: 66rem) 64rem, 100vw"
+              loading="eager"
+            />
+          )}
         </div>
       )
     }
@@ -106,6 +117,14 @@ const { Content } = await render(post);
     object-fit: cover;
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
+  }
+  /* in line with the text, at its own size */
+  .cover.small {
+    max-width: 52rem;
+  }
+  .cover.small img {
+    width: auto;
+    max-width: 100%;
   }
   .post-nav {
     display: grid;

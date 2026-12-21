@@ -32,7 +32,7 @@ const highlights = [
     title: 'Sargelių kraštas',
     text: 'Praviršulio pelkė, miškapievės ir retos rūšys. Lankytinos vietos ir turizmo sodyba.',
     href: '/krastas/',
-    image: page('gamta')?.data.gallery[1]?.image,
+    image: page('gamta')?.data.cover ?? page('gamta')?.data.gallery[1]?.image,
   },
 ];
 ---
@@ -41,7 +41,7 @@ const highlights = [
   <section class="hero">
     <Picture
       src={hero}
-      alt="Praviršulio ežeras ir aplinkinė pelkė"
+      alt="Praviršulio ežeras pro pušų šakas"
       widths={[640, 1024, 1600, 2048]}
       sizes="100vw"
       formats={['avif', 'webp']}
@@ -50,7 +50,6 @@ const highlights = [
       class="hero-img"
     />
     <div class="container hero-content">
-      <p class="eyebrow">Sargeliai · Raseinių rajonas</p>
       <h1>{settings.name}</h1>
       <p class="hero-lead">{settings.tagline}</p>
       <div class="hero-actions">
@@ -168,13 +167,9 @@ const highlights = [
   .hero-content {
     padding-block: 6rem clamp(3rem, 7vw, 5.5rem);
   }
-  .hero .eyebrow,
   .hero h1,
   .hero-lead {
     text-shadow: 0 1px 16px rgb(12 22 16 / 0.45);
-  }
-  .hero .eyebrow {
-    color: #f5d79c;
   }
   .hero h1 {
     max-width: 16ch;

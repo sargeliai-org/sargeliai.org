@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 
 interface Props {
   items: { src: ImageMetadata; caption?: string }[];
@@ -9,14 +9,18 @@ interface Props {
 }
 
 const { items, title, heading = 'Nuotraukos' } = Astro.props;
-const photos = await Promise.all(
-  items.map(async ({ src, caption }, i) => ({
+const photos = items.map(({ src, caption }, i) => {
+  // A square tile crops a landscape photo, so the photo has to be that much wider than the tile.
+  const wide = Math.max(1, src.width / src.height);
+  return {
     src,
     caption,
     alt: caption || `${title} – nuotrauka ${i + 1}`,
-    full: await getImage({ src, width: Math.min(src.width, 1800) }),
-  })),
-);
+    sizes: `(min-width: 62rem) ${Math.round(17 * wide)}rem, (min-width: 40rem) ${Math.round(33 * wide)}vw, ${Math.round(50 * wide)}vw`,
+    // banners, logos and tiny images are shown whole instead of cropped and stretched
+    whole: Math.min(src.width, src.height) < 240,
+  };
+});
 ---
 
 {
@@ -28,13 +32,19 @@ const photos = await Promise.all(
       <ul class="gallery">
         {photos.map((photo) => (
           <li>
-            <a href={photo.full.src} data-caption={photo.caption ?? ''}>
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                widths={[300, 480, 720]}
-                sizes="(min-width: 62rem) 17rem, (min-width: 40rem) 33vw, 50vw"
-              />
+            <a class:list={[{ whole: photo.whole }]} href={photo.src.src} data-caption={photo.caption ?? ''}>
+              {photo.whole ? (
+                <Image src={photo.src} alt={photo.alt} width={photo.src.width} />
+              ) : (
+                // a tile is at most ~360 px wide; `width` keeps Astro from also encoding an unused full-size `src`
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={[360, 720]}
+                  width={Math.min(720, photo.src.width)}
+                  sizes={photo.sizes}
+                />
+              )}
             </a>
             {photo.caption && <span class="caption">{photo.caption}</span>}
           </li>
@@ -132,6 +142,12 @@ const photos = await Promise.all(
     object-fit: cover;
     transition: transform 0.35s;
   }
+  .gallery a.whole {
+    background: var(--surface);
+  }
+  .gallery a.whole img {
+    object-fit: scale-down;
+  }
   .gallery a:hover img {
     transform: scale(1.05);
   }
@@ -169,7 +185,7 @@ const photos = await Promise.all(
     padding: 3.5rem 1rem 2.5rem;
   }
   figure img {
-    max-width: min(92vw, 1800px);
+    max-width: min(92vw, 1600px);
     max-height: calc(100dvh - 9rem);
     object-fit: contain;
     border-radius: 6px;

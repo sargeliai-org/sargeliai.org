@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { categories } from '../lib/taxonomy';
+import mark from '../assets/ophrys-mark.webp';
 import { formatDate, postUrl, type Post } from '../lib/site';
 
 interface Props {
@@ -10,20 +11,28 @@ interface Props {
 
 const { post, featured = false } = Astro.props;
 const { title, date, category, summary, cover } = post.data;
+const small = cover !== undefined && cover.width < 640;
 ---
 
 <article class:list={['news-card', { featured }]}>
-  <div class="media">
+  <div class:list={['media', { small }]}>
     {
-      cover ? (
+      cover && small ? (
+        <>
+          <Image class="backdrop" src={cover} alt="" width={64} />
+          <Image src={cover} alt="" width={cover.width} />
+        </>
+      ) : cover ? (
         <Image
           src={cover}
           alt=""
-          widths={[400, 640, 960]}
+          widths={[400, 640, 960, 1280]}
           sizes={featured ? '(min-width: 62rem) 40rem, 100vw' : '(min-width: 62rem) 22rem, (min-width: 40rem) 50vw, 100vw'}
         />
       ) : (
-        <div class="placeholder" aria-hidden="true" />
+        <div class="placeholder" aria-hidden="true">
+          <Image src={mark} alt="" width={176} height={176} />
+        </div>
       )
     }
   </div>
@@ -67,13 +76,39 @@ const { title, date, category, summary, cover } = post.data;
     object-fit: cover;
     transition: transform 0.4s;
   }
-  .news-card:hover .media img {
+  .news-card:hover .media img:not(.backdrop) {
     transform: scale(1.03);
   }
+  /* Old uploads are often small (300 px wide): shown at their own size on a blurred copy of
+     themselves instead of being stretched over the card. */
+  .media.small {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .media .backdrop {
+    position: absolute;
+    inset: 0;
+    filter: blur(14px) saturate(1.15);
+    transform: scale(1.2);
+  }
+  .media.small img:not(.backdrop) {
+    position: relative;
+    object-fit: scale-down;
+  }
+  /* no photo: the community's orchid mark stands in */
   .placeholder {
+    display: grid;
+    place-items: center;
     background:
-      radial-gradient(circle at 30% 30%, var(--primary-soft), transparent 60%),
-      var(--surface-2);
+      radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+      var(--primary-soft);
+  }
+  .media .placeholder img {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--surface);
   }
   .body {
     padding: 1.15rem 1.3rem 1.4rem;
@@ -134,6 +169,10 @@ const { title, date, category, summary, cover } = post.data;
     }
     .featured h3 {
       font-size: 1.9rem;
+    }
+    .featured .placeholder img {
+      width: 8rem;
+      height: 8rem;
     }
     .featured .summary {
       -webkit-line-clamp: 5;

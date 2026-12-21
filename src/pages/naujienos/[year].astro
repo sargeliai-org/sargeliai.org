@@ -1,0 +1,19 @@
+---
+// The news archive, one page per year: /naujienos/2025/. Post URLs start with a full
+// date (/naujienos/2025-06-10-.../), so they never collide with a year.
+import Base from '../../layouts/Base.astro';
+import NewsListing from '../../components/NewsListing.astro';
+import { getPosts, postYears } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return postYears(posts).map((year) => ({ params: { year: String(year) }, props: { year } }));
+}
+
+const { year } = Astro.props as { year: number };
+const posts = await getPosts();
+---
+
+<Base title={`Naujienos, ${year} m.`}>
+  <NewsListing posts={posts.filter((p) => p.data.date.getFullYear() === year)} years={postYears(posts)} year={year} />
+</Base>

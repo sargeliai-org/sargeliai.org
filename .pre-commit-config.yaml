@@ -5,10 +5,15 @@ repos:
       - id: trailing-whitespace
       - id: end-of-file-fixer
       - id: check-yaml
+        # pnpm-lock.yaml starts with a section pinning pnpm itself
+        args: [--allow-multiple-documents]
       - id: check-json
       - id: check-merge-conflict
+      # Imported photos are ~250 KB WebP; this catches raw camera files. Documents and
+      # media attached to posts (PDF, audio, ...) are kept as they are, so they are exempt.
       - id: check-added-large-files
-        args: [--maxkb=1500] # imported photos are ~250 KB WebP; this catches raw camera files
+        args: [--maxkb=1500]
+        exclude: (?i)\.(pdf|docx?|xlsx?|pptx?|od[tsp]|rtf|txt|csv|zip|7z|rar|mp3|ogg|oga|wav|m4a|flac|mp4|m4v|webm|mov|avi|wmv)$
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.4
     hooks:

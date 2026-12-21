@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import mark from '../assets/ophrys-mark.webp';
 import { pageUrl, type Page } from '../lib/site';
 
 interface Props {
@@ -8,16 +9,22 @@ interface Props {
 
 const { page } = Astro.props;
 const image = page.data.cover ?? page.data.gallery[0]?.image;
+const small = image !== undefined && image.width < 640;
 ---
 
 <article class="page-card">
-  <div class="media">
+  <div class:list={['media', { small }]}>
     {
-      image ? (
-        <Image src={image} alt="" widths={[400, 640]} sizes="(min-width: 62rem) 22rem, (min-width: 40rem) 50vw, 100vw" />
+      image && small ? (
+        <>
+          <Image class="backdrop" src={image} alt="" width={64} />
+          <Image src={image} alt="" width={image.width} />
+        </>
+      ) : image ? (
+        <Image src={image} alt="" widths={[400, 640, 960]} sizes="(min-width: 62rem) 22rem, (min-width: 40rem) 50vw, 100vw" />
       ) : (
         <div class="placeholder" aria-hidden="true">
-          <span>{page.data.title.charAt(0)}</span>
+          <Image src={mark} alt="" width={176} height={176} />
         </div>
       )
     }
@@ -56,21 +63,37 @@ const image = page.data.cover ?? page.data.gallery[0]?.image;
     height: 100%;
     object-fit: cover;
   }
+  /* Old uploads are often small (300 px wide): shown at their own size on a blurred copy of
+     themselves instead of being stretched over the card. */
+  .media.small {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .media .backdrop {
+    position: absolute;
+    inset: 0;
+    filter: blur(14px) saturate(1.15);
+    transform: scale(1.2);
+  }
+  .media.small img:not(.backdrop) {
+    position: relative;
+    object-fit: scale-down;
+  }
+  /* no photo: the community's orchid mark stands in, as for news */
   .placeholder {
     display: grid;
     place-items: center;
     height: 100%;
     background:
-      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 55%),
-      radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 50%),
+      radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
       var(--primary-soft);
   }
-  .placeholder span {
-    font-family: var(--font-serif);
-    font-size: 4rem;
-    font-weight: 600;
-    color: var(--primary);
-    opacity: 0.55;
+  .media .placeholder img {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--surface);
   }
   .body {
     padding: 1.2rem 1.35rem 1.4rem;

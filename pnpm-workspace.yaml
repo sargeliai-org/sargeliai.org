@@ -9,3 +9,5 @@ overrides:
   # @astrojs/check -> @napi-rs/wasm-runtime@1.2.4 resolves a 2.0 beta that is
   # incompatible with @emnapi/core 1.x and crashes `astro check`.
   '@emnapi/runtime': 1.11.3
+patchedDependencies:
+  astro@7.4.7: patches/astro@7.4.7.patch

@@ -1,0 +1,30 @@
+diff --git a/dist/assets/build/generate.js b/dist/assets/build/generate.js
+index 4a074c0cef0b6b4f7f9b1f407f5cee6fe643a4b3..fd181efe7d4060c3dee7523097f42f10f7bbd98d 100644
+--- a/dist/assets/build/generate.js
++++ b/dist/assets/build/generate.js
+@@ -65,7 +65,9 @@ export async function generateImagesForPath(originalFilePath, transformsAndPath,
+ 	}
+ 	// Delete original images that are only used for optimization
+ 	// The referencedImages set tracks images that were used via raw `src` access (e.g., <img src={img.src}>).
+-	if (transformsAndPath.originalSrcPath && !env.referencedImages.has(transformsAndPath.originalSrcPath)) {
++	// Identical files in different folders share one original, so keep it if any of them is referenced.
++	const srcPaths = transformsAndPath.originalSrcPaths ?? [transformsAndPath.originalSrcPath];
++	if (transformsAndPath.originalSrcPath && !srcPaths.some((p) => env.referencedImages.has(p))) {
+ 		try {
+ 			if (transformsAndPath.originalSrcPath) {
+ 				env.logger.debug("assets", `Deleting ${originalFilePath} as it's not referenced outside of image processing.`);
+@@ -218,10 +220,14 @@ export class StaticImageRegistry {
+ 			if (!transformsForPath) {
+ 				transformsForPath = {
+ 					originalSrcPath: image.originalSrcPath,
++					originalSrcPaths: [],
+ 					transforms: new Map()
+ 				};
+ 				this.images.set(image.originalPath, transformsForPath);
+ 			}
++			if (!transformsForPath.originalSrcPaths.includes(image.originalSrcPath)) {
++				transformsForPath.originalSrcPaths.push(image.originalSrcPath);
++			}
+ 			if (!transformsForPath.transforms.has(image.hash)) {
+ 				transformsForPath.transforms.set(image.hash, {
+ 					finalPath: image.finalPath,

@@ -1,29 +1,46 @@
 ---
 import NewsCard from './NewsCard.astro';
 import { categories, categoryIds, type CategoryId } from '../lib/taxonomy';
-import type { Post } from '../lib/site';
+import { yearUrl, type Post } from '../lib/site';
 
 interface Props {
   posts: Post[];
+  /** Years of the archive, newest first; shown as links. */
+  years: number[];
   active?: CategoryId;
+  year?: number;
 }
 
-const { posts, active } = Astro.props;
+const { posts, years, active, year } = Astro.props;
 ---
 
 <div class="container page-head">
-  <ol class="breadcrumb">
-    <li><a href="/">Pradžia</a></li>
-    {active && <li><a href="/naujienos/">Naujienos</a></li>}
-  </ol>
-  <h1>{active ? categories[active] : 'Naujienos'}</h1>
+  {
+    (active || year) && (
+      <ol class="breadcrumb">
+        <li>
+          <a href="/naujienos/">Naujienos</a>
+        </li>
+      </ol>
+    )
+  }
+  <h1>{active ? categories[active] : year ? `Naujienos, ${year} m.` : 'Naujienos'}</h1>
   <p class="lead">Renginiai, stovyklos, projektai ir kasdienybė Sargelių bendruomenės centre.</p>
   <nav class="filters" aria-label="Temos">
-    <a class="filter" href="/naujienos/" aria-current={active ? undefined : 'page'}>Visos</a>
+    <a class="filter" href="/naujienos/" aria-current={active || year ? undefined : 'page'}>Visos</a>
     {
       categoryIds.map((id) => (
         <a class="filter" href={`/naujienos/tema/${id}/`} aria-current={id === active ? 'page' : undefined}>
           {categories[id]}
+        </a>
+      ))
+    }
+  </nav>
+  <nav class="filters years" aria-label="Metai">
+    {
+      years.map((y) => (
+        <a class="filter" href={yearUrl(y)} aria-current={y === year ? 'page' : undefined}>
+          {y}
         </a>
       ))
     }
@@ -64,6 +81,14 @@ const { posts, active } = Astro.props;
   .filter:hover {
     border-color: var(--primary);
     color: var(--primary);
+  }
+  .years {
+    margin-top: 0.75rem;
+  }
+  .years .filter {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
   }
   .filter[aria-current='page'] {
     background: var(--primary);

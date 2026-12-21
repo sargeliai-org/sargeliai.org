@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NewsListing from '../../components/NewsListing.astro';
-import { getPosts } from '../../lib/site';
+import { getPosts, postYears } from '../../lib/site';
 
 const posts = await getPosts();
 ---
 
 <Base title="Naujienos">
-  <NewsListing posts={posts} />
+  <NewsListing posts={posts.slice(0, 24)} years={postYears(posts)} />
 </Base>

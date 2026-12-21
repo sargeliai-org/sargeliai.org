@@ -28,6 +28,13 @@ const { posts, years, active, year } = Astro.props;
   <p class="lead">Renginiai, stovyklos, projektai ir kasdienybė Sargelių bendruomenės centre.</p>
   <nav class="filters" aria-label="Temos ir metai">
     <a class="filter" href="/naujienos/" aria-current={active || year ? undefined : 'page'}>Visos</a>
+    {
+      categoryIds.map((id) => (
+        <a class="filter" href={`/naujienos/tema/${id}/`} aria-current={id === active ? 'page' : undefined}>
+          {categories[id]}
+        </a>
+      ))
+    }
     <details class="year-picker">
       <summary class="filter" aria-current={year ? 'page' : undefined}>{year ? `${year} m.` : 'Metai'}</summary>
       <ul>
@@ -42,13 +49,6 @@ const { posts, years, active, year } = Astro.props;
         }
       </ul>
     </details>
-    {
-      categoryIds.map((id) => (
-        <a class="filter" href={`/naujienos/tema/${id}/`} aria-current={id === active ? 'page' : undefined}>
-          {categories[id]}
-        </a>
-      ))
-    }
   </nav>
 </div>
 
@@ -101,8 +101,10 @@ const { posts, years, active, year } = Astro.props;
     border-color: var(--primary);
     color: var(--primary);
   }
+  /* at the right end of the row */
   .year-picker {
     position: relative;
+    margin-left: auto;
   }
   .year-picker summary {
     display: flex;
@@ -132,7 +134,7 @@ const { posts, years, active, year } = Astro.props;
     position: absolute;
     z-index: 10;
     top: calc(100% + 0.4rem);
-    left: 0;
+    right: 0;
     display: grid;
     grid-template-columns: repeat(4, auto);
     gap: 0.25rem;

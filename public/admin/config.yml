@@ -7,6 +7,8 @@ backend:
   name: github
   repo: sargeliai-org/sargeliai.org
   branch: main
+  # only the access token: "Sign In with GitHub" would need an OAuth helper we don't run
+  auth_methods: [token]
 
 app_title: Sargeliai – turinio valdymas
 site_url: https://naujas.sargeliai.org

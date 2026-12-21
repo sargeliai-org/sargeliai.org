@@ -26,21 +26,26 @@ const { posts, years, active, year } = Astro.props;
   }
   <h1>{active ? categories[active] : year ? `Naujienos, ${year} m.` : 'Naujienos'}</h1>
   <p class="lead">Renginiai, stovyklos, projektai ir kasdienybė Sargelių bendruomenės centre.</p>
-  <nav class="filters" aria-label="Temos">
+  <nav class="filters" aria-label="Temos ir metai">
     <a class="filter" href="/naujienos/" aria-current={active || year ? undefined : 'page'}>Visos</a>
+    <details class="year-picker">
+      <summary class="filter" aria-current={year ? 'page' : undefined}>{year ? `${year} m.` : 'Metai'}</summary>
+      <ul>
+        {
+          years.map((y) => (
+            <li>
+              <a href={yearUrl(y)} aria-current={y === year ? 'page' : undefined}>
+                {y}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
     {
       categoryIds.map((id) => (
         <a class="filter" href={`/naujienos/tema/${id}/`} aria-current={id === active ? 'page' : undefined}>
           {categories[id]}
-        </a>
-      ))
-    }
-  </nav>
-  <nav class="filters years" aria-label="Metai">
-    {
-      years.map((y) => (
-        <a class="filter" href={yearUrl(y)} aria-current={y === year ? 'page' : undefined}>
-          {y}
         </a>
       ))
     }
@@ -60,6 +65,20 @@ const { posts, years, active, year } = Astro.props;
     )
   }
 </div>
+
+<script>
+  // the year list closes on a click elsewhere or Escape, like a native picker
+  for (const picker of document.querySelectorAll<HTMLDetailsElement>('.year-picker')) {
+    document.addEventListener('click', (event) => {
+      if (picker.open && !picker.contains(event.target as Node)) picker.open = false;
+    });
+    picker.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !picker.open) return;
+      picker.open = false;
+      picker.querySelector('summary')?.focus();
+    });
+  }
+</script>
 
 <style>
   .filters {
@@ -82,13 +101,65 @@ const { posts, years, active, year } = Astro.props;
     border-color: var(--primary);
     color: var(--primary);
   }
-  .years {
-    margin-top: 0.75rem;
+  .year-picker {
+    position: relative;
   }
-  .years .filter {
-    padding: 0.3rem 0.75rem;
-    font-size: 0.88rem;
+  .year-picker summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    cursor: pointer;
     font-variant-numeric: tabular-nums;
+  }
+  .year-picker summary::-webkit-details-marker {
+    display: none;
+  }
+  .year-picker summary::after {
+    content: '';
+    width: 0.45em;
+    height: 0.45em;
+    margin-top: -0.2em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  .year-picker[open] summary::after {
+    margin-top: 0.2em;
+    rotate: 225deg;
+  }
+  .year-picker ul {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.5rem;
+    list-style: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .year-picker li a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.4rem;
+    color: var(--text);
+    font-size: 0.93rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .year-picker li a:hover {
+    background: var(--surface-2);
+    color: var(--primary);
+  }
+  .year-picker li a[aria-current='page'] {
+    background: var(--primary);
+    color: var(--on-primary);
   }
   .filter[aria-current='page'] {
     background: var(--primary);

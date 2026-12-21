@@ -68,8 +68,9 @@ copy that search engines are asked not to index (`NOINDEX`). It needs, once:
   `naujas.sargeliai.org`, then **Enforce HTTPS** once the certificate is issued.
 - At the DNS provider (Interneto vizija): `naujas` CNAME `sargeliai-org.github.io.`
 
-Resized photos are cached between builds; after a week without builds the cache is
-gone and the next build resizes all photos again, which takes a few minutes.
+The repository and the resized photos are cached between builds, so a CMS save
+downloads only its own changes and resizes only new photos. After a week without
+builds the caches are gone and the next build takes a few minutes.
 
 ## Old addresses
 

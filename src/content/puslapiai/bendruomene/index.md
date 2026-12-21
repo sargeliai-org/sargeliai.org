@@ -3,6 +3,7 @@ title: "Apie bendruomenę"
 section: "apie-mus"
 order: 1
 summary: "Misija, vizija, vertybės ir mūsų veiklos kryptys."
+cover: "./dagotuves13.webp"
 gallery:
   - image: "./fliegenragwurz.webp"
     caption: "Musinis ofris (Ophrys insectifera)"

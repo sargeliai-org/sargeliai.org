@@ -3,6 +3,7 @@ title: "Paslaugos"
 section: "veikla"
 order: 3
 summary: "Keramikos edukacijos, amatų kiemas, renginiai, patalpų nuoma ir maitinimas."
+cover: "./edukacija.webp"
 ---
 
 Sargelių bendruomenės centras siūlo edukacijas, renginių organizavimo, renginių vedėjo ir atlikėjo paslaugas, patalpų nuomą ir maisto gaminimą. Visa tai padeda generuoti lėšas tolimesnei veiklai.

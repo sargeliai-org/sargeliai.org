@@ -3,6 +3,7 @@ title: "Lankytinos vietos"
 section: "krastas"
 order: 2
 summary: "Praviršulio ežeras, Šiluva, Dubysos slėnis ir kitos vietos netoliese."
+cover: "./ezras-pravirsulio.webp"
 gallery:
   - image: "./pravirsulis.webp"
     caption: "Praviršulio ežeras ir aplinkinė pelkė pasižymi savotiška ir reta augalija bei retais gyvūnais"

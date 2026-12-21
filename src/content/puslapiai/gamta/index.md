@@ -3,6 +3,7 @@ title: "Gamta"
 section: "krastas"
 order: 1
 summary: "Pelkės, miškapievės ir raistai aplink Sargelius."
+cover: "./pusis-bonzai.webp"
 gallery:
   - image: "./pravirsulis.webp"
     caption: "Praviršulio ežeras"

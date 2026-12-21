@@ -19,9 +19,9 @@ Sudarė Daiva Šeškauskaitė, Bernd Gliwa
 
 ISBN 978-609-95323-1-8
 
-[Turinys](https://sargeliai.org/Publikacijos/Proceeding2012) - čia galima pažiurėti ar parsisiųsti atskirus straipsnius gera kokybe
+[Turinys](/apie-mus/publikacijos/konferencijos-leidinys-2012/) - čia galima pažiurėti ar parsisiųsti atskirus straipsnius gera kokybe
 
-[Download (suspausta, 8 MB)](https://sargeliai.org/uploads/Publikacijos/konferencija_saukote_20120921_75dpi.pdf)
+[Download (suspausta, 8 MB)](/uploads/Publikacijos/konferencija_saukote_20120921_75dpi.pdf)
 
 ## Patrauklios kaimo aplinkos išsaugojimas ir formavimas: pelkės ir kitos šlapžemės.
 
@@ -31,9 +31,9 @@ konferencijos programa, santraukos / programme, abstracts (2012)
 
 Sudarė [Daiva Šeškauskaitė](http://daiva.sargeliai.org), Bernd Gliwa
 
-Knygoje pateikiami straipsniai apie Praviršulio tyrelį, Natura 2000 teritoriją. Juose supažindinama su Praviršulio augalų, vabzdžių, paukščių rūšimis, rašoma apie pelkės susidarymą ir degradaciją, tyrelio teritorijoje aptinkamus gamtinius resursus; pristatomi padavimai apie praviršulį. Knyga išleista Sargelių bendruomenės centrui įgyvendinus [PAF MPP ir ŽŪM](https://sargeliai.org/Projektai/MPP) projektą.
+Knygoje pateikiami straipsniai apie Praviršulio tyrelį, Natura 2000 teritoriją. Juose supažindinama su Praviršulio augalų, vabzdžių, paukščių rūšimis, rašoma apie pelkės susidarymą ir degradaciją, tyrelio teritorijoje aptinkamus gamtinius resursus; pristatomi padavimai apie praviršulį. Knyga išleista Sargelių bendruomenės centrui įgyvendinus [PAF MPP ir ŽŪM](/veikla/projektai/mazuju-projektu-programa/) projektą.
 
-[Turinys](https://sargeliai.org/uploads/Publikacijos/Pravirsulis_turinys.png)
+[Turinys](./pravirsulis-turinys.webp)
 
 ISBN 978-9955-37-079-6
 
@@ -47,7 +47,7 @@ ISBN 978-9955-9939-0-2
 
 ## Publikacijos apie mus
 
-## Apie [MPP](https://sargeliai.org/Projektai/MPP) ir [Heifer](https://sargeliai.org/Projektai/Heifer) projektus
+## Apie [MPP](/veikla/projektai/mazuju-projektu-programa/) ir [Heifer](/veikla/projektai/heifer/) projektus
 
 1. [Sargelių bendruomenės centras vykdys BLF „Heifer“ fondo finansuojamą projektą](http://www.bendruomenes.lt/news.php?id=45657&strid=11791) (bendruomenes.lt)
    *dr. [Daiva Šeškauskaitė](http://daiva.sargeliai.org), Sargelių bendruomenės centras*, 2007-03-05

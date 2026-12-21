@@ -57,5 +57,3 @@ Sargeliai 7, LT-60443, Raseinių r.\
 Tel. +370 699 45718\
 El. p. sargeliucentras@gmail.com\
 Interneto svetainė: <https://sargeliai.org>
-
----

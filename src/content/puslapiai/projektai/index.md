@@ -3,41 +3,42 @@ title: "Projektai"
 section: "veikla"
 order: 4
 summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
+cover: "./didziuliai3.webp"
 ---
 
 ### 2026
 
-1. Projektas Sargelių vaikų dienos centras. Socialinės apsaugos ir darbo ministerijos ir Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. 2024-01-01 - 2026-12-31. VB ir SB lėšos akredituotai vaikų dienos socialinei priežiūrai. VDC. 26300 Eurų. <https://sargeliai.org/Naujienos/2025-03-14>. <https://sargeliai.org/Naujienos/2026-05-20>. <https://sargeliai.org/Naujienos/2026-05-21>. <https://sargeliai.org/Naujienos/2026-05-15>.
-2. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamas kof. keramikinių puodelių su spauda ir marškinėlių su spauda įsig.išl.,sut.nr.SR-252,2026-04-14 - 1 111.11. <https://sargeliai.org/Naujienos/2026-06-07>
+1. Projektas Sargelių vaikų dienos centras. Socialinės apsaugos ir darbo ministerijos ir Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. 2024-01-01 - 2026-12-31. VB ir SB lėšos akredituotai vaikų dienos socialinei priežiūrai. VDC. 26300 Eurų. [Sargelių vaikų dienos centras – saugi erdvė augti, kurti ir tobulėti](/naujienos/2025-03-14-sargeliu-vaiku-dienos-centras-saugi-erdve-augti-ku/). [Apsilankymas Ryanair](/naujienos/2026-05-20-apsilankymas-ryanair/). [Sargelių bendruomenės centras – bendrystės, pagalbos ir kūrybos erdvė](/naujienos/2026-05-21-sargeliu-bendruomenes-centras-bendrystes-pagalbos/). [Sargelių b. centro vaikų, jaunimo centro veikla](/naujienos/2026-05-15-sargeliu-b-centro-vaiku-jaunimo-centro-veikla/).
+2. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamas kof. keramikinių puodelių su spauda ir marškinėlių su spauda įsig.išl.,sut.nr.SR-252,2026-04-14 - 1 111.11. [Sargelių centro renginys – „Kartų bendravimas“](/naujienos/2026-06-07-sargeliu-centro-renginys-kartu-bendravimas/)
 3. Gelbėkite vaikus VO LT147044060000348949 6-0052-STP-2005.
-4. NACIONALINĖ MOKĖJIMO AGENTŪRA PRIE ŽEMĖS ŪKIO MINISTERIJOS LT574040063610002526 Avansas. 20VS-PV-25-2-05371. Vietos projektai (2023-2027 SP LEADER) (KP20vvg01, vidurio ir vakarų Lietuvos, ES. <https://sargeliai.org/Naujienos/2026-06-07> - 4000.00. \* [2026 Sargeliai Kartu bendravimas.](https://sargeliai.org/uploads/Projektai/2026%20Sargeliai%20Kartu%20bendravimas%20saskaitos.pdf)
-5. Projektas Sargelių NVO Amatų kiemas. UAB „Nordcurrent Group“. 1900. <https://sargeliai.org/Naujienos/2026-06-08>.
-6. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos el.energija, viet.rinkliavos pasl, VĮ Registrų centras pasl.,degalų,skirtų aplinkos priežiūros - 235.04. <https://sargeliai.org/Naujienos/2026-06-10>.
-7. NACIONALINĖ MOKĖJIMO AGENTŪRA PRIE ŽEMĖS ŪKIO MINISTERIJOS LT574040063610002526. NPKB-26-R-303-LT-NPKB. <https://sargeliai.org/Naujienos/2026-07-05>. \* [2026 Sargeliai saskaitos Tirksliai.](https://sargeliai.org/uploads/Projektai/2026%20Sargeliai%20saskaitos%20Gerosios%20patirties%20pasismimas%20Tirksliai.pdf)
-8. Raseinių rajono savivaldybės administracija LT864010041400095767 Pervedamos VB ir SB lėšos Socialinės reabilitacijos paslaugų neįgaliesiems bendruomenėje teikti. 1700. <https://sargeliai.org/Naujienos/2026-05-13>.
+4. NACIONALINĖ MOKĖJIMO AGENTŪRA PRIE ŽEMĖS ŪKIO MINISTERIJOS LT574040063610002526 Avansas. 20VS-PV-25-2-05371. Vietos projektai (2023-2027 SP LEADER) (KP20vvg01, vidurio ir vakarų Lietuvos, ES. [Sargelių centro renginys – „Kartų bendravimas“](/naujienos/2026-06-07-sargeliu-centro-renginys-kartu-bendravimas/) - 4000.00. \* [2026 Sargeliai Kartu bendravimas.](/uploads/Projektai/2026%20Sargeliai%20Kartu%20bendravimas%20saskaitos.pdf)
+5. Projektas Sargelių NVO Amatų kiemas. UAB „Nordcurrent Group“. 1900. [Sargelių NVO amatų kiemas](/naujienos/2026-06-08-sargeliu-nvo-amatu-kiemas/).
+6. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos el.energija, viet.rinkliavos pasl, VĮ Registrų centras pasl.,degalų,skirtų aplinkos priežiūros - 235.04. [Administracinių ir ūkinių išlaidų kompensavimas 2026 m.](/naujienos/2026-06-10-administraciniu-ir-ukiniu-islaidu-kompensavimas-20/).
+7. NACIONALINĖ MOKĖJIMO AGENTŪRA PRIE ŽEMĖS ŪKIO MINISTERIJOS LT574040063610002526. NPKB-26-R-303-LT-NPKB. [Projektas „Gerosios patirties vizitas į Tirkšlius – 2026 m. mažąją kultūros sostinę“](/naujienos/2026-07-05-projektas-gerosios-patirties-vizitas-i-tirkslius-2/). \* [2026 Sargeliai saskaitos Tirksliai.](/uploads/Projektai/2026%20Sargeliai%20saskaitos%20Gerosios%20patirties%20pasismimas%20Tirksliai.pdf)
+8. Raseinių rajono savivaldybės administracija LT864010041400095767 Pervedamos VB ir SB lėšos Socialinės reabilitacijos paslaugų neįgaliesiems bendruomenėje teikti. 1700. [NRC socialinės reabilitacijos paslaugos bendruomenėje](/naujienos/2026-05-13-nrc-socialines-reabilitacijos-paslaugos-bendruomen/).
 9. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos viet. rinkliavos pasl. Sut. nr. SR-380.
 10. 2 proc. lėšų gauta - 447.71
 
-- [2026 balansas](https://sargeliai.org/uploads/Projektai/Balansas2026.pdf)
-- [2026 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2026%20Sargeliai%20saskaitos.pdf)
+- [2026 balansas](/uploads/Projektai/Balansas2026.pdf)
+- [2026 Sargeliai saskaitos.](/uploads/Projektai/2026%20Sargeliai%20saskaitos.pdf)
 
 ### 2025
 
-1. Projektas Sargelių vaikų dienos centras. Socialinės apsaugos ir darbo ministerijos ir Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. 2024-01-01 - 2026-12-31. VB ir SB lėšos akredituotai vaikų dienos socialinei priežiūrai. VDC. 26300 Eurų. <https://sargeliai.org/Naujienos/2025-03-14>
+1. Projektas Sargelių vaikų dienos centras. Socialinės apsaugos ir darbo ministerijos ir Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. 2024-01-01 - 2026-12-31. VB ir SB lėšos akredituotai vaikų dienos socialinei priežiūrai. VDC. 26300 Eurų. [Sargelių vaikų dienos centras – saugi erdvė augti, kurti ir tobulėti](/naujienos/2025-03-14-sargeliu-vaiku-dienos-centras-saugi-erdve-augti-ku/)
 2. Vaikų, jaunimo, senjorų laisvalaikio užimtumas. Raseinių rajono savivaldybės administracija. Sargelių bendruomenės centras. Sutarties nr. SR-270,2025-04-04. 350
-3. Projektas Sargelių bendruomenės centro veiklos aktyvinimas. širmos, sulakstomo mobilaus panduso, stogelio virš durų, dažų įsigijimo Išlaidos. Sut. nr. SR-554, 2025-06-25. 477.81. Raseinių sav. administracija. <https://sargeliai.org/Naujienos/2025-09-11>
-4. Projektas Sargelių NVO Amatų kiemas. UAB „Nordcurrent Group“. 900 Eur. <https://sargeliai.org/Naujienos/2025-06-27>
-5. Projektas Nr. NPKB-25-V-292-LT-NPKB. Sargelių centro paslaugų gerinimas. Parama kaimo bendruomenėms ir vietos veiklos grupėms. NMA. Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos. Parama kaimo bendruomenėms ir vietos veiklos grupėms, LT. <https://sargeliai.org/Naujienos/2025-09-13>.
+3. Projektas Sargelių bendruomenės centro veiklos aktyvinimas. širmos, sulakstomo mobilaus panduso, stogelio virš durų, dažų įsigijimo Išlaidos. Sut. nr. SR-554, 2025-06-25. 477.81. Raseinių sav. administracija. [Bendruomenės centro materialinės bazės stiprinimas](/naujienos/2025-09-11-bendruomenes-centro-materialines-bazes-stiprinimas/)
+4. Projektas Sargelių NVO Amatų kiemas. UAB „Nordcurrent Group“. 900 Eur. [Sargelių NVO amatų kiemas](/naujienos/2025-06-27-sargeliu-nvo-amatu-kiemas/)
+5. Projektas Nr. NPKB-25-V-292-LT-NPKB. Sargelių centro paslaugų gerinimas. Parama kaimo bendruomenėms ir vietos veiklos grupėms. NMA. Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos. Parama kaimo bendruomenėms ir vietos veiklos grupėms, LT. [Sargelių centro paslaugų gerinimas](/naujienos/2025-09-13-sargeliu-centro-paslaugu-gerinimas/).
 6. Sargelių bendruomenės centras, Finansuojamas kof. krosnelės, skirtos patalpų šildymui įsigijimo išlaidos. Sut. nr. SR-588, 2025-06-25. 679.78
-7. Projektas NVO institucijos stiprinimas. <https://sargeliai.org/Naujienos/2025-09-12>
+7. Projektas NVO institucijos stiprinimas. [Bendruomeninės veiklos skatinimas ir materialinės bazės stiprinimas](/naujienos/2025-09-12-bendruomenines-veiklos-skatinimas-ir-materialines/)
 8. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos viet. rinkliavos pasl. Sut. nr. SR-380.
 9. 2 proc. lėšų gauta - 224.79
 
-- [2025 balansas](https://sargeliai.org/uploads/Projektai/Balansas2025.pdf)
-- [2025 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2025%20Sargeliai%20saskaitos.pdf)
-- [2024 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](https://sargeliai.org/uploads/Projektai/2024%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
+- [2025 balansas](/uploads/Projektai/Balansas2025.pdf)
+- [2025 Sargeliai saskaitos.](/uploads/Projektai/2025%20Sargeliai%20saskaitos.pdf)
+- [2024 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](/uploads/Projektai/2024%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
 
-[Daugiau apie projektą VDC](https://sargeliai.org/Projektai/Sargeli%c5%b3Vaik%c5%b3DienosCentras)
+[Daugiau apie projektą VDC](/veikla/projektai/vaiku-jaunimo-centro-veikla/)
 
 ### 2024
 
@@ -47,13 +48,13 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 4. Projektas Vaikų, jaunimo, senjorų laisvalaikio užimtumas. Raseinių sav. administracija. Kofinansavimas. Sut.nr. SR-523.,2024-07-12. 333.33 Eur.
 5. Projektas Kartų bendravimas. Parama kaimo bendruomenėms ir vietos veiklos grupėms. NPKB-24-R-311. NMA. Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos. 3000 Eur.
 
-- [2024 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](https://sargeliai.org/uploads/Projektai/2024%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
+- [2024 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](/uploads/Projektai/2024%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
 
-[Daugiau apie projektą VDC](https://sargeliai.org/Projektai/Sargeli%c5%b3Vaik%c5%b3DienosCentras)
+[Daugiau apie projektą VDC](/veikla/projektai/vaiku-jaunimo-centro-veikla/)
 
-- [2024 balansas](https://sargeliai.org/uploads/Projektai/Balansas2024.pdf)
-- [2024 Sargeliai Aktyvinimas. Užimtumas. Kartu bendravimas saskaitos.](https://sargeliai.org/uploads/Projektai/2024%20Sargeliai%20Aktyvinimas.%20Uimtumas.%20Kartu%20bendravimas%20saskaitos.pdf)
-- [2024 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2024%20Sargeliai%20VDC%20saskaitos.pdf)
+- [2024 balansas](/uploads/Projektai/Balansas2024.pdf)
+- [2024 Sargeliai Aktyvinimas. Užimtumas. Kartu bendravimas saskaitos.](/uploads/Projektai/2024%20Sargeliai%20Aktyvinimas.%20Uimtumas.%20Kartu%20bendravimas%20saskaitos.pdf)
+- [2024 Sargeliai saskaitos.](/uploads/Projektai/2024%20Sargeliai%20VDC%20saskaitos.pdf)
 
 ### 2023
 
@@ -62,12 +63,12 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 3. Vaikų,jaunimo,senjorų laisvalaikio užimtumas. Raseinių sav. administracija., sut.nr.SR-296,2023-04-11. 245 Eur.
 4. Projektas Kartų bendravimas. Parama kaimo bendruomenėms ir vietos veiklos grupėms. NPKB-23-R-457-LT-NPKB. NMA. 2500 Eur.
 
-- [2022 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](https://sargeliai.org/uploads/Projektai/2022%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
+- [2022 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](/uploads/Projektai/2022%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
 
-[Daugiau apie projektą VDC](https://sargeliai.org/Projektai/Sargeli%c5%b3Vaik%c5%b3DienosCentras)
+[Daugiau apie projektą VDC](/veikla/projektai/vaiku-jaunimo-centro-veikla/)
 
-- [2023 balansas](https://sargeliai.org/uploads/Projektai/Balansas2023.pdf)
-- [2023 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2023%20Sargeliai%20saskaitos.pdf)
+- [2023 balansas](/uploads/Projektai/Balansas2023.pdf)
+- [2023 Sargeliai saskaitos.](/uploads/Projektai/2023%20Sargeliai%20saskaitos.pdf)
 
 ### 2022
 
@@ -79,16 +80,16 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 6. Sargelių bendruomenės centras, Projektas kofinan. kanceliarinių prekių ir renginiui reikalingų priemonių įsig. išl., sut.nr.SR-426,2022-07-1. 131.58.
 7. Sargelių bendruomenės centras, Projektas „Vaikų, jaunimo, senjorų laisvalaikio užimtumas“ pagal sutartį nr.SR-384, 2022-07-01. 311.00.
 
-- [2022 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](https://sargeliai.org/uploads/Projektai/2022%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
+- [2022 Sargeliai Sargelių vaikų dienos centras, sutartis nr.VDC.](/uploads/Projektai/2022%20Sargeliai%20Sargeli%20vaik%20dienos%20centras%20sutartis%20nr.VDC.pdf)
 
-[Daugiau apie projektą VDC](https://sargeliai.org/Projektai/Sargeli%c5%b3Vaik%c5%b3DienosCentras)
+[Daugiau apie projektą VDC](/veikla/projektai/vaiku-jaunimo-centro-veikla/)
 
-- [2022 Sargeliai Vaikų, jaunimo, senjorų laisvalaikio užimtumas, sutartis nr.SR-384.](https://sargeliai.org/uploads/Projektai/2022%20Sargeliai%20Vaik%20jaunimo%20senjor%20laisvalaikio%20uimtumas%20sutartis%20nr.SR-384.pdf)
-- [2022 balansas](https://sargeliai.org/uploads/Projektai/Balansas2022.pdf)
+- [2022 Sargeliai Vaikų, jaunimo, senjorų laisvalaikio užimtumas, sutartis nr.SR-384.](/uploads/Projektai/2022%20Sargeliai%20Vaik%20jaunimo%20senjor%20laisvalaikio%20uimtumas%20sutartis%20nr.SR-384.pdf)
+- [2022 balansas](/uploads/Projektai/Balansas2022.pdf)
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2022 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2022%20Sargeliai%20saskaitos%20.pdf)
+- [2022 Sargeliai saskaitos.](/uploads/Projektai/2022%20Sargeliai%20saskaitos%20.pdf)
 
 ### 2021
 
@@ -101,10 +102,10 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 7. Raseinių rajono savivaldybės administracija. Sargelių bendruomenės centras, VO, Finansuojamas proj. kofinansav. supynės Gandralizdis. įsig. išl., sut. nr. SR-359, 2021-06-10. 617.98.
 8. Vaikų ir jaunų žmonių laisvalaikio užimtumas. Kelionė į Nacionalinę galeriją Sargeliai - Vilnius - Sargeliai. Sargelių bendruomenės centras, Finansuojamos keleivių pervežimo išl., sut. nr. SR-640, 2021-10-07. 300.00.
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2021 balansas](https://sargeliai.org/uploads/Projektai/Balansas%202021.pdf)
-- [2021 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2021%20Sargeliai%20saskaitos.pdf)
+- [2021 balansas](/uploads/Projektai/Balansas%202021.pdf)
+- [2021 Sargeliai saskaitos.](/uploads/Projektai/2021%20Sargeliai%20saskaitos.pdf)
 
 ### 2020
 
@@ -113,10 +114,10 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 3. Subsidija. Pagalba Sargelių b. centrui, nukentėjus nuo COVID-19 sukeltų pasekmių. SUB00004. 1000 E
 4. Vaikų ir jaunų žmonių laisvalaikio užimtumas. Nevyriausybinių organizacijų ir bendruomeninės veiklos stiprinimo 2021 metų. Priemonė: Stiprinti bendruomeninę veiklą savivaldybėje. Kelionė: Sargeliai - Ventė - Telšiai - Šatrijos kalnas - Sargeliai. 233 Eur
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2020 balansas](https://sargeliai.org/uploads/Projektai/BalansaS%202020.pdf)
-- [2020 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2020%20Sargeliai%20saskaitos%20.pdf)
+- [2020 balansas](/uploads/Projektai/BalansaS%202020.pdf)
+- [2020 Sargeliai saskaitos.](/uploads/Projektai/2020%20Sargeliai%20saskaitos%20.pdf)
 
 ### 2019
 
@@ -126,9 +127,10 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 4. Sargelių b. centro stiprinimas. Raseinių sav. administracija. Sutartis SR-764. Lapkričio 11. 300; SR-505 2019-08-07. 350 E.
 5. Vaikų ir jaunų žmonių užimtumas. Raseinių sav. administracija. Sutartis SR-482. Rugpjūčio 5. 242 E.
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2019 Sargeliai saskaitos.](https://sargeliai.org/uploads/Projektai/2019%20Sargeliai%20saskaitos%20.pdf)
+- 2019 balansas
+- [2019 Sargeliai saskaitos.](/uploads/Projektai/2019%20Sargeliai%20saskaitos%20.pdf)
 
 ### 2018
 
@@ -136,18 +138,18 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 2. „Sargelių vaikų dienos centras“. Socialinės apsaugos ir darbo ministerijos. VDC1-181. 14500 Eurų.
 3. „Sargelių vaikų dienos centras“. Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. Nr.1, 2018-04-12 (SB). 1000 E
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2018 balansas](https://sargeliai.org/uploads/Projektai/Balansas2018.pdf)
+- [2018 balansas](/uploads/Projektai/Balansas2018.pdf)
 
 ### 2017
 
 1. „Sargelių vaikų dienos centras“. Socialinės apsaugos ir darbo ministerijos. VDC1-181. 14500 Eurų.
 2. „Sargelių vaikų dienos centras“. Raseinių r. sav. administracijos švietimo ir soc. Reikalų departamento Soc. Paramos sk. Nr.1, 2017-04-12 (SB). 1000 E
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2017 balansas](https://sargeliai.org/uploads/Projektai/Balansas2017.pdf)
+- [2017 balansas](/uploads/Projektai/Balansas2017.pdf)
 
 ### 2016
 
@@ -157,9 +159,9 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 4. „Gyvenu kaime-žinau savo vertę“. Partneriai.
 5. „Šeimos gerovės stiprinimas”. Finansuoja Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. 2016-05-1. Nr. PR(43)-ŠG47. 2400 Eurų. Priemonės „Įgyvendinti Šeimos gerovės ir gyventojų senėjimo pasekmių mažinimo 2016 metų veiksmų planą“ priemonė „Finansuoti nevyriausybinių organizacijų, dirbančių šeimos gerovės srityje ir teikiančių įvairiapuses paslaugas šeimai, tėvų atsakomybei stiprinti ir pozityviai tėvystei plėtoti, veiklos projektus“
 
-[Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2016)
+[Daugiau apie projektą](/veikla/projektai/vietos-gyventoju-uzimtumo-skatinimas/)
 
-- [2016 balansas](https://sargeliai.org/uploads/Projektai/Balansas2016.pdf)
+- [2016 balansas](/uploads/Projektai/Balansas2016.pdf)
 
 ### 2015
 
@@ -168,7 +170,7 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 3. „Sargelių b. centro kofinansavimas“. Raseinių r. sav. Finansuojama kanc.prekių vaikų ir jaunimo stovyklai bei registrų centro ir draudimo išl.kompensuoti, pagal biudž.lėšų panaud.sut.Nr.SR-200, 2015-04-02 , 10 proc. kofinansavimas. 1950 E.
 4. „Sargelių bendruomenės poilsio zonos įrengimas“. NMA. Parama kaimo bendruomenėms ir vietos veiklos grupėms, LT. Sutartis: KB-15-102-LT-NPKB. KB-15-102. 4200E. Raseinių sav. pagal panaud.sut.Nr.SR-509, 2015-08-04. 990E.
 
-- [2015 balansas](https://sargeliai.org/uploads/Projektai/Balansas2015.pdf)
+- [2015 balansas](/uploads/Projektai/Balansas2015.pdf)
 
 ### 2014
 
@@ -181,20 +183,20 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 7. „Sargelių bendruomenės centro pastato patalpų remontas bei materialinės bazės gerinimas pritaikant amatų kiemui“. 2013-2014. LEADER-12-RASEINIAI-03-012. Nr. 3D-6. Raseinių rajono VVG „Raseinių krašto bendrija“; NMA. 4VP-PV-12-1-013829. 137 949,78 Lt.
 8. „Finansuoti sėkmingai veikiančių organizacijų projektus“. – Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. NOBP 45/2014-10-10. 15000.
 
-- [2014 balansas](https://sargeliai.org/uploads/Projektai/Balansas2014.pdf)
+- [2014 balansas](/uploads/Projektai/Balansas2014.pdf)
 
 ### 2013
 
 1. „Finansuoti sėkmingai veikiančių organizacijų projektus“. – Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. 2013-07-01. BVOP1–5 – 9 000 Lt. NOBP 45/2014-10-10
-2. „Sargelių vaikų dienos centras“. Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. VDC-181. [Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija)
+2. „Sargelių vaikų dienos centras“. Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. VDC-181. [Daugiau apie projektą](/veikla/projektai/socialine-darbo-ir-apsaugos-ministerija-2014/)
 
 ### 2012
 
 1. „Kultūros paveldo išsaugojimas“ - Raseinių rajono savivaldybės administracija. Pagal įsak.Nr.(40.1)-V-8 2012-09-10 – 900 Lt.
-2. „Kelionėje būk saugus“ - Lietuvos automobilių kelių direkcijos prie Susisiekimo ministerijos konkursas „Eismo saugumas bendruomenėse 2012“ - eismo saugumo priemonės. [Daugiau apie projektą](https://sargeliai.org/Projektai/EismoSaugumasBendruomen%c4%97se2012)
+2. „Kelionėje būk saugus“ - Lietuvos automobilių kelių direkcijos prie Susisiekimo ministerijos konkursas „Eismo saugumas bendruomenėse 2012“ - eismo saugumo priemonės. [Daugiau apie projektą](/veikla/projektai/eismo-saugumas-bendruomenese-2012/)
 3. „Sargelių vaikų dienos centras. Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. VDC-181.
-4. „Finansuoti konkurso būdu sėkmingai veikiančių bendruomenių organizacijų projektus, skirtus veiklos organizavimui palaikyti ir plėtoti“ – Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. 2012-07-10. BVOP1–45 – 12 000 Lt. [Daugiau apie projektą](https://sargeliai.org/Projektai/Socialin%c4%97DarboIrApsaugosMinisterija2012)
-5. „Patrauklios kaimo aplinkos išsaugojimas ir formavimas“ – Lietuvos kaimo plėtros 2007–2013 metų programos priemonės ,,Techninė pagalba“ veiklos srities „Nacionalinis kaimo tinklas“ 2012 metų – 20 000 Lt. [Daugiau apie projektą](https://sargeliai.org/Projektai/KaimoTinklas).
+4. „Finansuoti konkurso būdu sėkmingai veikiančių bendruomenių organizacijų projektus, skirtus veiklos organizavimui palaikyti ir plėtoti“ – Socialinių paslaugų priežiūros departamentas prie Socialinės apsaugos ir darbo ministerijos. 2012-07-10. BVOP1–45 – 12 000 Lt. [Daugiau apie projektą](/veikla/projektai/socialine-darbo-ir-apsaugos-ministerija-2012/)
+5. „Patrauklios kaimo aplinkos išsaugojimas ir formavimas“ – Lietuvos kaimo plėtros 2007–2013 metų programos priemonės ,,Techninė pagalba“ veiklos srities „Nacionalinis kaimo tinklas“ 2012 metų – 20 000 Lt. [Daugiau apie projektą](/veikla/projektai/kaimo-tinklas/).
 6. „Ir pelkėje būk saugus“ - Lietuvos automobilių kelių direkcijos prie Susisiekimo ministerijos konkursas „Eismo saugumas bendruomenėse 2012“ - eismo saugumo priemonės.
 7. „Norime būti saugūs“ - - Lietuvos automobilių kelių direkcijos prie Susisiekimo ministerijos konkursas „Eismo saugumas bendruomenėse 2012“ - eismo saugumo priemonės.
 
@@ -224,8 +226,8 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 ### 2007
 
 1. „Mes norime būti europiečiais” – NMA prie ŽŪM (GD-378); 2006 09 13 – 2007 02 20 – 17820 Lt.
-2. „Natura2000 teritorijai priklausančio Praviršulio tyrelio ir natūralių pievų buveinių apsauga, skatinant agrarinės aplinkosaugos ir tradicinės gyvulininkystės plėtrą Sargelių ir apylinkių bendruomenėse“ (LIT/OP3/02/06/06); bendrai finansuojamas ŽŪM ir Pasaulio aplinkos fondo Mažųjų projektų programos; 2007 01 01 – 2008 10 01 – 265553 Lt. [Daugiau apie projektą](https://sargeliai.org/Projektai/MPP).
-3. „Socialinio gyvenimo gerinimas ir aplinkai palankių verslų skatinimas bendruomenėje, taikant ekstensyvų ūkininkavimą“ – Heifer „Baltijos labdaros fondas“ (27-0316-01); 2007 02 08 – 2011 07 30; – 100.000 Lt. [Daugiau apie projektą](https://sargeliai.org/Projektai/Heifer).
+2. „Natura2000 teritorijai priklausančio Praviršulio tyrelio ir natūralių pievų buveinių apsauga, skatinant agrarinės aplinkosaugos ir tradicinės gyvulininkystės plėtrą Sargelių ir apylinkių bendruomenėse“ (LIT/OP3/02/06/06); bendrai finansuojamas ŽŪM ir Pasaulio aplinkos fondo Mažųjų projektų programos; 2007 01 01 – 2008 10 01 – 265553 Lt. [Daugiau apie projektą](/veikla/projektai/mazuju-projektu-programa/).
+3. „Socialinio gyvenimo gerinimas ir aplinkai palankių verslų skatinimas bendruomenėje, taikant ekstensyvų ūkininkavimą“ – Heifer „Baltijos labdaros fondas“ (27-0316-01); 2007 02 08 – 2011 07 30; – 100.000 Lt. [Daugiau apie projektą](/veikla/projektai/heifer/).
 4. „Sveikame kūne – sveika siela“; Raseinių raj. savivaldybė; SR-163 (75). 2007 05 – 12 – 300 Lt.
 5. „Mes – gyvenantys gamtoje“ – Nyderlandų fondų Centrinė ir Rytų Europai Patarėjų taryba (629 C / 07); 2007 07 01-07 – 3500 Lt.
 6. „Mes – Lietuvos jaunimas“ – Jaunimo reikalų departamentas prie Socialinės apsaugos ir darbo ministerijos (12 30 2P-1.7-74 -12); 2007 06 04 – 2007 12 31 – 7000 Lt.
@@ -238,4 +240,4 @@ summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
 
 1. „Pomėgiai vasarą“ – Nyderlandų fondų Centrinė ir Rytų Europai Patarėjų taryba (619C/06); 2006 07 02–08 – 3500 Lt.
 
-- Kiekvieną vasarą organizuojame vaikų ir jaunimo [vasaros stovyklą](https://sargeliai.org/Projektai/VasarosStovykla). <https://sargeliai.org/Naujienos/2026-06-30>
+- Kiekvieną vasarą organizuojame vaikų ir jaunimo [vasaros stovyklą](/veikla/projektai/vasaros-stovykla/). [Stovykla 2026-07-1-3](/naujienos/2026-06-30-stovykla-2026-07-1-3/)

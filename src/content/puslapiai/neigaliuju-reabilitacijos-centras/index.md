@@ -3,6 +3,7 @@ title: "Neįgaliųjų reabilitacijos centras"
 section: "veikla"
 order: 2
 summary: "Socialinės reabilitacijos paslaugos asmenims su negalia bendruomenėje."
+cover: "./senjorai.webp"
 ---
 
 Socialinė reabilitacija asmenims su neįgalia bendruomenėje – tai kompleksiškai pagal negalios pobūdį, sunkumą ir specifiką teikiamos socialinių, savarankiško gyvenimo, mokymosi, darbinių įgūdžių ugdymo, palaikymo ar atkūrimo paslaugos, kuriomis siekiama įgalinti asmenis su negalia savarankiškai gyventi bendruomenėje, ugdytis ir dalyvauti darbo rinkoje ar užimtumo veikloje.

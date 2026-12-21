@@ -71,5 +71,3 @@ Skurdo mažinimo tinklo 2025 m. veiklos ataskaita (PDF). <https://www.smtinklas.
 
 - Taurų parkas. Largest adventure park in Samogitia (Žemaitija), founded in 2011.
 - Location. 10 ha oak forest, historical heritage territory.
-
----

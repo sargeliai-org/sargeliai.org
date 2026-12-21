@@ -40,5 +40,3 @@ Skurdo mažinimo tinklo 2025 m. veiklos ataskaita (PDF). <https://www.smtinklas.
 
 2. NVO vaikams konfederacija
  2026 m. narių sąrašas. 67 eilutė.<http://www.nvovaikamskonfederacija.lt/nariai/>
-
----

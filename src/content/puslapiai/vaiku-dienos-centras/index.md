@@ -3,6 +3,7 @@ title: "Vaikų dienos centras"
 section: "veikla"
 order: 1
 summary: "Akredituotas vaikų dienos centras: užimtumas, edukacijos, stovyklos ir pagalba šeimoms."
+cover: "./taurus12.webp"
 gallery:
   - image: "./veiklaa.webp"
   - image: "./vdcveikla.webp"
@@ -103,15 +104,15 @@ Judrūs žaidimai lauke.
 
 Uždaviniai:
 
-\* Planuoti ir organizuoti vaikų laisvalaikio veiklas.
+- Planuoti ir organizuoti vaikų laisvalaikio veiklas.
 
-\* Sudaryti sąlygas paruošti pamokas.
+- Sudaryti sąlygas paruošti pamokas.
 
-\* Ugdyti pažinimo, kūrybingumo ir socialines kompetencijas.
+- Ugdyti pažinimo, kūrybingumo ir socialines kompetencijas.
 
-\* Formuoti vertybines ir pilietines nuostatas.
+- Formuoti vertybines ir pilietines nuostatas.
 
-\* Mokyti prasmingai ir įdomiai leisti laisvalaikį.
+- Mokyti prasmingai ir įdomiai leisti laisvalaikį.
 
 Suteikta tiesioginio poveikio būdai, teikiant vaikui, paaugliui socialinę pagalbą, keliant mokymosi motyvaciją, formuojant pozityvias nuostatas.
 

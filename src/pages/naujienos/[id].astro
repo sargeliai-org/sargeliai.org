@@ -24,6 +24,8 @@ const { post, newer, older } = Astro.props;
 const { title, date, category, summary, cover, gallery, draft } = post.data;
 // A cover smaller than the space it gets (many old uploads are 300 px wide) is shown at its own size.
 const smallCover = cover !== undefined && cover.width < 1024;
+// A tall photo is limited by its height (48rem), so it needs fewer pixels across.
+const coverWidth = cover ? Math.round(Math.min(64, (48 * cover.width) / cover.height)) : 64;
 const { Content } = await render(post);
 ---
 
@@ -52,7 +54,7 @@ const { Content } = await render(post);
               src={cover}
               alt={title}
               widths={[640, 960, 1280, 1600]}
-              sizes="(min-width: 66rem) 64rem, 100vw"
+              sizes={`(min-width: 66rem) ${coverWidth}rem, 100vw`}
               loading="eager"
             />
           )}
@@ -111,20 +113,23 @@ const { Content } = await render(post);
     max-width: 64rem;
     margin-bottom: 2.5rem;
   }
+  /* the whole photo, never cropped: as wide as the column, a tall one as high as the screen */
   .cover img {
-    width: 100%;
-    max-height: 36rem;
-    object-fit: cover;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(85vh, 48rem);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow);
+  }
+  /* a tall photo in the middle of the column */
+  .cover:not(.small) img {
+    margin-inline: auto;
   }
   /* in line with the text, at its own size */
   .cover.small {
     max-width: 52rem;
-  }
-  .cover.small img {
-    width: auto;
-    max-width: 100%;
   }
   .post-nav {
     display: grid;

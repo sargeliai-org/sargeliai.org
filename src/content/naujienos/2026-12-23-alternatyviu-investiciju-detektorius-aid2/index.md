@@ -2,6 +2,7 @@
 title: Alternatyvių investicijų detektorius (AID2)
 date: 2026-12-23
 category: projektai
+cover: aid2-community-inclusion-poster.webp
 gallery:
   - lt_co-funded-by-vertical-rgb_pos.webp
 draft: false

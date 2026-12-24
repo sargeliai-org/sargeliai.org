@@ -17,7 +17,7 @@ summary: Įgyvendinti ir vykdomi projektai bei jų finansavimas.
 8. Raseinių rajono savivaldybės administracija LT864010041400095767 Pervedamos VB ir SB lėšos Socialinės reabilitacijos paslaugų neįgaliesiems bendruomenėje teikti. 1700. [NRC socialinės reabilitacijos paslaugos bendruomenėje](/naujienos/2026-05-13-nrc-socialines-reabilitacijos-paslaugos-bendruomen/).
 9. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos viet. rinkliavos pasl. Sut. nr. SR-380.
 10. 2 proc. lėšų gauta - 447.71.
-11. AID2 
+11. AID2.  Alternatyvių investicijų detektorius (AID2). NR. 4604.
 
 - [2026 balansas](/uploads/Projektai/Balansas2026.pdf)
 - [2026 Sargeliai saskaitos.](/uploads/Projektai/2026%20Sargeliai%20saskaitos.pdf)

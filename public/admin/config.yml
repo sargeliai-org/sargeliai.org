@@ -11,7 +11,7 @@ backend:
   auth_methods: [token]
 
 app_title: Sargeliai – turinio valdymas
-site_url: https://naujas.sargeliai.org
+site_url: https://sargeliai.org
 display_url: https://sargeliai.org
 
 # Lithuanian titles become ASCII slugs: "Vaikų stovykla" -> "vaiku-stovykla"

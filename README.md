@@ -17,7 +17,7 @@ prek install # once: checks before each commit
 
 ## Editing
 
-- **Online:** <https://naujas.sargeliai.org/admin/index.html>. Sign in with
+- **Online:** <https://sargeliai.org/admin/index.html>. Sign in with
   **Sign In Using Access Token**: a fine-grained GitHub token for this repository
   with read and write access to *Contents*. Each save is live a few minutes later.
 - **Locally:** <http://localhost:4321/admin/index.html> in Chrome, Edge or Brave,
@@ -38,9 +38,9 @@ Uploaded photos are resized to 1600 px and stripped of metadata such as GPS posi
 ## Publishing
 
 Every push to `main`, including CMS saves, is built and published on GitHub Pages by
-`.github/workflows/pages.yml`, as a test copy that search engines skip. Setup, once:
-Pages source **GitHub Actions** with the custom domain `naujas.sargeliai.org`, and a
-DNS record `naujas` CNAME `sargeliai-org.github.io.`
+`.github/workflows/pages.yml`, for now hidden from search engines (`NOINDEX` there).
+Setup, once: Pages source **GitHub Actions** with the custom domain `sargeliai.org`,
+whose DNS points to GitHub Pages.
 
 ## Old addresses
 

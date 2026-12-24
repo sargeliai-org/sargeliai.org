@@ -1,9 +1,8 @@
 ---
-title: "Projektai"
-section: "veikla"
+title: Projektai
+section: veikla
 order: 4
-summary: "Įgyvendinti ir vykdomi projektai bei jų finansavimas."
-cover: "./didziuliai3.webp"
+summary: Įgyvendinti ir vykdomi projektai bei jų finansavimas.
 ---
 
 ### 2026
@@ -17,7 +16,8 @@ cover: "./didziuliai3.webp"
 7. NACIONALINĖ MOKĖJIMO AGENTŪRA PRIE ŽEMĖS ŪKIO MINISTERIJOS LT574040063610002526. NPKB-26-R-303-LT-NPKB. [Projektas „Gerosios patirties vizitas į Tirkšlius – 2026 m. mažąją kultūros sostinę“](/naujienos/2026-07-05-projektas-gerosios-patirties-vizitas-i-tirkslius-2/). \* [2026 Sargeliai saskaitos Tirksliai.](/uploads/Projektai/2026%20Sargeliai%20saskaitos%20Gerosios%20patirties%20pasismimas%20Tirksliai.pdf)
 8. Raseinių rajono savivaldybės administracija LT864010041400095767 Pervedamos VB ir SB lėšos Socialinės reabilitacijos paslaugų neįgaliesiems bendruomenėje teikti. 1700. [NRC socialinės reabilitacijos paslaugos bendruomenėje](/naujienos/2026-05-13-nrc-socialines-reabilitacijos-paslaugos-bendruomen/).
 9. Raseinių rajono savivaldybės administracija LT144010051002215624 Sargelių bendruomenės centras, Finansuojamos viet. rinkliavos pasl. Sut. nr. SR-380.
-10. 2 proc. lėšų gauta - 447.71
+10. 2 proc. lėšų gauta - 447.71.
+11. AID2 
 
 - [2026 balansas](/uploads/Projektai/Balansas2026.pdf)
 - [2026 Sargeliai saskaitos.](/uploads/Projektai/2026%20Sargeliai%20saskaitos.pdf)

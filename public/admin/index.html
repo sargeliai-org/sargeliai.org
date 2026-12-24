@@ -6,10 +6,22 @@
     <meta name="robots" content="noindex" />
     <title>Sargeliai – turinio valdymas</title>
     <link rel="icon" href="/favicon.png" type="image/png" />
+    <style>
+      /* A field with an error stands out as a whole, not only by a line of small text. */
+      section.field:has(> .validation) {
+        background-color: var(--sui-error-background-color);
+        box-shadow: inset 6px 0 var(--sui-error-border-color);
+      }
+      section.field > .validation {
+        font-size: var(--sui-font-size-large);
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
     <!-- Self-hosted copy made by scripts/copy-cms.mjs; the version is pinned in pnpm-lock.yaml. -->
     <script src="/admin/vendor/sveltia-cms.js"></script>
     <script src="/admin/editor-components.js"></script>
+    <script src="/admin/show-errors.js"></script>
   </body>
 </html>
